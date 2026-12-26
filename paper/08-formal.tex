@@ -1,0 +1,177 @@
+% Copyright 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\section{The formal statements and their proofs}\label{sec:formal}
+
+The accompanying Lean~4 development gives a second proof of the
+main results. The fifteen statements are in \code{Solution.lean},
+in the namespace \code{LogEuler.Plane.Verified}. Their definitions
+are reproduced independently in \code{Challenge.lean}. We describe
+the precise correspondence, including two differences in the
+arguments for Theorem~\ref{thm:dini}.
+
+\subsection{Data, solutions and comparison}
+
+On $\R\times\R$ the library uses the maximum norm.
+The modulus on a Euclidean ball is bounded by the modulus on
+the corresponding square. In the other direction, enlarge the
+radius by a factor two. This shifts the summation in \eqref{eq:dini}
+by one place, with bounded ratios of successive weights and an
+initial term bounded by $2\linf f$. The predicate \code{XBound}
+bounds the supremum, the weighted sum and each of the three
+Sobolev seminorms separately. Its Sobolev condition uses a
+pointwise convergent Schwartz sequence, Cauchy through order two
+in $L^1$. This gives the usual weak derivatives by passage to the
+limit. Conversely, cutoff and mollification give such approximations
+for every $W^{2,1}$ function in its continuous representative.
+Indeed for Schwartz $g$, integration in the two coordinates gives
+$\linf g\le\norm{\partial_1\partial_2 g}_1$, so the approximations
+converge uniformly. Discarding an initial segment allows any strict
+upper bound on the limiting Sobolev norms. Thus these bounds induce
+the stated topology, with arbitrarily small bounds in either
+convention. The norm in the second limit of \eqref{eq:halflimit}
+is explicitly Euclidean in \code{peakEuclid}.
+
+The predicate \code{Solves} imposes \eqref{eq:fourier}, the initial
+condition, continuity of the scalar in $\mathcal X_a$ and of the
+velocity in $C_b$, and the time integral of transport tested against
+each smooth, compactly supported spatial function. For these paths
+the flux pairings are continuous, so separation of test variables
+gives the distributional equation. The assertion \code{persistence}
+constructs the solution map and proves continuous dependence.
+Both \code{physical_uniqueness} and \code{weak_uniqueness} require
+$C_b^1$ continuity of the reference velocity only on $[0,S)$.
+The former gives pointwise equality of the two fields through $S$
+for a second \code{Solves} path. The latter compares against a much
+larger class expressed in Fourier variables.
+
+Here is the passage from the competitors of Section~\ref{sec:weak}
+to the predicate \code{Weak.Solution}. With $G=\widehat\theta$ and
+$P_m(l)=m(|l|)/|l|^2$ off zero, the required identity for almost
+every $k$ and all $t\in[0,S]$ is
+\[
+ G(t,k)=\widehat f(k)+\frac{1}{(2\pi)^2}
+ \int_0^t\!\!\int_{\R^2}
+ (l_1k_2-l_2k_1)P_m(l)G(s,l)G(s,k-l)\dd l\dd s .
+\]
+The two imaginary factors and the minus sign from the divergence
+give the displayed sign. Plancherel gives a jointly measurable
+$L^3_tL^2_k$ representative. The low frequency part of
+$lP_m(l)G(s,l)$ is in $L^3_tL^1_l$ by the estimate at the start of
+Section~\ref{sec:weak}. The high frequency part is in $L^3_tL^2_l$.
+After convolution with $G$, the absolute majorants are therefore
+in $L^{3/2}_t L^2_k$ and $L^{3/2}_t L^\infty_k$, respectively,
+before multiplication by $k$. Approximating the velocity factors in the stated
+$L^1_l$ and $L^2_l$ norms and the scalar in $L^2_k$ justifies
+the product formula in distributions. On each bounded frequency set the right hand
+side defines a continuous $L^2$ path, equal to the distributional
+trace. Fubini gives the time primitive for almost every frequency.
+Use that primitive to fix the representative at every time.
+This change on a space-time null set leaves the convolutions unchanged
+almost everywhere. By reflection and conjugation we can impose
+Hermitian symmetry, taking zero on an exceptional symmetric set
+of frequencies. For Euler, the uniform Fourier bound follows from
+$L^\infty_tL^1_x$ and extends at almost every frequency by continuity
+of the primitive. This proves the claimed inclusion. The translation
+of general distributional competitors just given is an analytic
+step in the paper. Lean derives the Fourier equation for the
+reference from \code{Solves} and proves comparison for every
+competitor in this Fourier class.
+
+\subsection{A second construction for the loss theorem}
+
+The statements \code{logarithmic_loss}, \code{double_logarithmic_loss}
+and the specialization \code{single_loss} prove the second part
+of Theorem~\ref{thm:dini} and Corollary~\ref{cor:approx}, including
+both limits, failure of every positive H\"older bound at every time,
+and comparison up to the terminal trace. The formal construction
+uses successive finite groups of annuli. This allows the separation
+within each group to depend on the entire preceding smooth solution.
+We outline how the rate survives that choice.
+
+Start in reversed time with the zero solution. Denote the velocity
+after $n$ insertions by $v_n$, set $p_n(s)=\partial_2(v_n)_2(s,0)$
+and write $w_n(s)=\exp(-4\int_0^s p_n(r)\dd r)$.
+Given the smooth exterior solution at stage $n$, insert at $s=0$
+the scalar
+\[
+ \sum_{j=0}^{N-1}\frac{F(L_j x)}{N\,m(L_j)},\qquad
+ L_j=2^{\ell(N+j)} .
+\]
+Here $F$ is odd in each coordinate, nonnegative in the first
+quadrant, supported where $\eta/4\le |x_1|\le\eta$ and
+$1\le |x_2|\le2$, with $\mathcal H(F)=1$ in \eqref{eq:moment}.
+First choose $\eta$ small, then $\ell$ large, then $N$ large.
+In \code{Insert.Exterior.advance} the estimates hold for the new
+solution on the entire interval $[0,T]$. For any prescribed
+$d_n>0$ the change in the scalar has $\mathcal X_a$ size at most
+$d_n$ in the formal convention and $\Delta_n=p_{n+1}-p_n$ satisfies
+\[
+ 0\le\Delta_n,\qquad
+ \e^{-24s}w_n(s)-d_n\le \Delta_n(s)\le w_n(s)+d_n,\qquad
+ \mathcal L((v_{n+1}-v_n)(s))\le \Delta_n(s)+d_n .
+\]
+The scalar cost of the group is bounded by
+$C_\ell\log^a(\e+N)/m(2^N)$, with the exterior and template fixed.
+The factor $1/N$ in each amplitude is essential in estimating
+the modulus of a sum on disjoint annuli. This bound tends to zero
+in exactly the strict cases used here. In the central moment,
+$m(L_j)$ cancels the denominator. The narrow vertical support
+gives the factor $w_n$ by the fourth power of the distance in
+\eqref{eq:moment}. At each spatial point at most one annulus
+requires the estimate for the velocity on its own scale.
+These estimates are proved before iterating the insertion.
+
+Choose $d_n\le\min(\eps\,2^{-n-2},2^{-n-1})$. For
+$M_n=\sum_{j<n} w_j$ the preceding bounds give
+$\e^{-24s}M_n-1\le p_n\le M_n+1$. Since $w_j'=-4p_jw_j$ and
+$0<w_j\le1$,
+\[
+ -2M_n^2-4M_n\le M_n'\le -2\e^{-24s}M_n^2+6M_n .
+\]
+Indeed $2\sum_{j<n}M_jw_j=M_n^2-\sum_{j<n}w_j^2$.
+Integrating the reciprocal inequalities with $M_n(0)=n$,
+then letting $n\to\infty$, gives $s\sup_n p_n(s)\to1/2$ as
+$s\downarrow0$. The formal proof also controls the tails uniformly
+on each $[s_0,T]$ with $s_0>0$. For a trace-free two by two matrix
+the maximum absolute column and row sums agree. Their common value
+bounds the Euclidean operator norm. Summing the differential bounds
+and using the diagonal derivative at zero gives the same limit
+for the spatial supremum. The construction preserves the vertical
+axis velocity quotient at $s=0$ up to summable downward errors.
+Since $p_n(0)\to\infty$, this yields divergence of the limiting
+quotient. Time reversal with both signs changed gives
+\eqref{eq:halflimit} and the negative terminal quotient.
+
+\subsection{Smooth solutions and verification}
+
+The statements \code{local_theory} and \code{double_regular}
+treat smooth existence, uniqueness, continuation and the global
+double logarithmic range. For Section~\ref{sec:pulse},
+\code{euler_inflation}, \code{euler_limit} and
+\code{energy_convergence} give the Euler construction and its
+transfer. The statements \code{velocity_inflation},
+\code{early_inflation} and \code{directional_strain} give the
+short interval result, the prescribed interval including
+\eqref{eq:difference-weight}, and a directional compression result.
+The energy in \code{early_inflation} is \eqref{eq:velocity-energy}.
+The statement \code{inhomogeneous} gives, in Fourier variables,
+\[
+ (2\pi)^2\norm{V_m g}_{H^2}^2\le C_m\norm g_1^2+4\mathcal E_m(g)
+\]
+for either family with $p>0$. Apply \code{early_inflation} with
+a smaller tolerance $\delta\le\eps$ such that
+$C_m\delta^2+4\delta\le(2\pi)^2\eps^2$. This yields the simultaneous
+inhomogeneous bound in Theorem~\ref{thm:pulse}.
+
+The development uses Lean 4.37.1 and a pinned Mathlib revision.
+The default build checks the proofs independently of the specification
+file. The application file \code{Acceptance.lean} also prints
+the axioms of the fifteen results. The code is available at
+\url{https://github.com/x-jn/log-euler-dini}.
+
+\paragraph{Authorship and use of AI.}
+Jianuo Xu set the research direction, mathematical objectives and
+verification requirements. OpenAI Codex and its subagents carried
+out the mathematical development, literature searches, writing,
+Lean formalization and automated checks. No independent human
+verification of the proofs or code is claimed. The original text
+and proofs are released under CC BY 4.0.

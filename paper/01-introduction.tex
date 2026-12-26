@@ -1,0 +1,270 @@
+% Copyright 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\section{Introduction}\label{sec:intro}
+
+Can a transported scalar remain small in a fixed Dini class while
+its velocity loses Lipschitz continuity at a prescribed positive time?
+For two families of logarithmic enhancements of the planar Euler
+equation, the answer depends on how the Dini modulus is weighted.
+We identify the threshold and give the asymptotic rate of the strain
+in examples on the side where loss occurs.
+
+\subsection{The equation and the data}
+
+On $\R^2$ let $\Lambda=(-\Delta)^{1/2}$ and $J(x_1,x_2)=(-x_2,x_1)$.
+We study the unforced inviscid equation
+\begin{equation}\label{eq:model}
+ \partial_t\theta+u\cdot\nabla\theta=0,\qquad
+ u=V_m\theta=J\nabla\Lambda^{-2}m(\Lambda)\theta,\qquad
+ \theta(0,\cdot)=f
+\end{equation}
+for real scalars. We take
+\begin{equation}\label{eq:families}
+ \mone_p(r)=[\log(1+r^2)]^p,\qquad
+ \mtwo_p(r)=[\log(1+\log(1+r^2))]^p,\qquad p>0 .
+\end{equation}
+At $p=0$ either family denotes the Euler law $m=1$.
+All logarithms are natural. For $f\in\Sclass$ our conventions are
+\begin{equation}\label{eq:fourier}
+ \widehat f(\xi)=\int_{\R^2}\e^{-\ii x\cdot\xi}f(x)\dd x,\qquad
+ V_m f(x)=\frac{1}{(2\pi)^2}\int_{\R^2}\e^{\ii x\cdot\xi}
+                 \frac{\ii J\xi}{|\xi|^2}m(|\xi|)\widehat f(\xi)\dd\xi .
+\end{equation}
+The velocity symbol is set to zero at the origin. No mean condition
+is needed since $|\xi|^{-1}$ is locally integrable on the plane.
+In particular $\operatorname{curl}u=\partial_1u_2-\partial_2u_1
+=-m(\Lambda)\theta$. For rough solutions we use the same symbol and
+write the transport term as $\operatorname{div}(\theta u)$.
+Section~\ref{sec:weak} specifies the flux and the time traces.
+
+For $0\le a\le1$ define
+\begin{equation}\label{eq:dini}
+ \begin{split}
+ \Omega_j(f)&=\sup_{|h|\le2^{-j}}\linf{f(\cdot+h)-f},\qquad
+ L_j=\log(\e+j),\\
+ \norm f_{\mathcal D_a}&=\linf f+\sum_{j\ge0} L_j^a\Omega_j(f),
+ \qquad \mathcal X_a=W^{2,1}(\R^2)\cap\mathcal D_a .
+ \end{split}
+\end{equation}
+We use bounded continuous representatives in $\mathcal D_a$ and the
+sum norm on $\mathcal X_a$. At $a=0$, dyadic subdivision of the
+Dini integral gives ordinary Dini continuity. We write $C_b^k$ for
+functions with bounded continuous derivatives through order $k$,
+$C_b=C_b^0$, and $|\cdot|_{\rm op}$ for the Euclidean operator norm.
+
+\subsection{The threshold}
+
+\begin{theorem}[Persistence and loss of Lipschitz velocity]\label{thm:dini}
+Fix $0\le a\le1$.
+\begin{enumerate}
+\item For $m=\mtwo_p$ with $0\le p\le a$, every real $f\in\mathcal X_a$
+gives a global solution
+\[
+ \theta\in C([0,\infty),\mathcal X_a),\qquad
+ u\in C([0,\infty),C_b^1).
+\]
+The solution depends continuously on $f$ in these topologies on
+each finite time interval.
+\item For $m=\mone_p$ with $p>0$, or $m=\mtwo_p$ with $p>a$,
+let $T,\eps>0$ be arbitrary. There is a real compactly supported
+$f\in\mathcal X_a$ giving a solution with
+\[
+ \theta\in C([0,T],\mathcal X_a),\qquad
+ \sup_{0\le t\le T}\norm{\theta(t)}_{\mathcal X_a}<\eps,\qquad
+ u\in C([0,T),C_b^1)\cap C([0,T],C_b).
+\]
+The velocity at $T$ fails to be Lipschitz at the origin. Moreover
+\begin{equation}\label{eq:halflimit}
+ \lim_{t\uparrow T}(T-t)Du(t,0)=
+        \begin{pmatrix}1/2&0\\0&-1/2\end{pmatrix},\qquad
+ \lim_{t\uparrow T}(T-t)\sup_x |Du(t,x)|_{\rm op}=\tfrac12.
+\end{equation}
+The scalar is odd in each variable, nonpositive in the first quadrant
+and smooth in space off the origin. For every $t\in[0,T]$ and every
+$\alpha>0$,
+\[
+ \limsup_{x\to0}\frac{|\theta(t,x)-\theta(t,0)|}{|x|^\alpha}=\infty .
+\]
+\end{enumerate}
+In both cases take $S>0$ finite with $[0,S]$ in the stated time
+domain, allowing $S=T$ in part~2. Every distributional
+solution on this interval with the same initial trace and scalar in
+$L^3([0,S],L^2_x)$ agrees with $\theta$, requiring in addition
+$L^\infty([0,S],L^1_x)$ for Euler. Equality at the endpoints is
+understood through the continuous distributional traces.
+\end{theorem}
+
+For the families considered here the dividing condition is
+\[
+                 \sup_{j\ge0}\frac{m(2^j)}{L_j^a}<\infty .
+\]
+Indeed $m(2^j)$ grows like $(1+j)^p$ for the single logarithm
+and like $L_j^p$ for the double logarithm. The condition suffices
+at a fixed time by cancellation in each frequency band.
+Its failure poses a dynamical question. The initial velocity in
+part~2 belongs to $C_b^1$, and a single solution starting from this
+datum reaches a trace with $u_2(T,(0,y))/y\to-\infty$ as $y\downarrow0$.
+By Corollary~\ref{cor:approx}, smooth compact data approximate this
+evolution in $C([0,T],\mathcal X_a)$. Their velocities converge in
+$C([0,T'],C_b^1)$ for every $T'<T$, while their terminal gradients
+at the origin diverge in norm.
+
+\subsection{Relation to earlier regularity and uniqueness results}
+
+For Euler, Cozzi and Harrison~\cite[Section~5]{CH} proved global
+propagation of $W^{2,1}$ vorticity under a Dini condition.
+Danchin and Jeong~\cite[Theorem~1.1]{DJ} obtained global
+well-posedness in $W^{2,1}$ alone, with control of the vorticity
+in $\dot B^0_{\infty,1}$. Shikh Khalil~\cite{SK} studied
+propagation and loss of moduli of continuity of Euler vorticity
+beyond the Dini range. In Theorem~\ref{thm:dini} the scalar retains
+its weighted Dini regularity in both cases. The extra multiplier
+in the velocity gradient determines what this regularity implies
+for the flow.
+
+Chae, Constantin and Wu~\cite[eq.~(1.9) and Theorem~1.3]{CCW}
+proved global regularity on $\R^2$ for the exact $\mtwo_p$,
+$0\le p\le1$, with data in $L^1\cap L^\infty\cap B^s_{q,\infty}$,
+$s>1$, $2<q\le\infty$, using inhomogeneous Besov spaces. Negating
+their scalar gives our sign convention. For wider classes of symbols
+there are Osgood criteria in the periodic setting
+\cite[Section~6]{DKSV} and on the plane
+\cite[Theorem~2.1 of the preprint]{Elg}. Here the integral
+\[
+                 \int_2^\infty\frac{\dd r}{r\log r\,m(r)}
+\]
+diverges precisely for Euler and the double logarithm up to power
+one. This agrees with the threshold for $\mathcal X_1$. When
+$a<p\le1$ for the double logarithm, loss in part~2 coexists with
+global regularity for all Schwartz data
+(Theorem~\ref{thm:continuation}). In every example of part~2 the
+failure of positive H\"older regularity at the origin is already
+present at time zero. The question of smooth breakdown beyond the
+Osgood range remains open here.
+
+Tan, Xue and Xue~\cite[Theorem~1.1]{TXX} give a global theory for
+integrable bounded scalars under hypotheses that include the double
+logarithm with $0<p\le1$. The resulting velocity modulus is Osgood.
+In, Kim, Kim and Lee~\cite[Theorem~1]{IKKL} prove uniqueness within
+generalized mean oscillation classes under kernel and Osgood
+hypotheses. Our comparison uses a Lipschitz reference velocity.
+The competing scalar need only meet the integrability conditions
+of Theorem~\ref{thm:dini}, without a sign, symmetry or energy
+condition. In part~2 this comparison ends at $T$.
+
+\subsection{How the threshold and the rate arise}
+
+Section~\ref{sec:local} gives the kernel estimates and smooth
+transport theory. For uniqueness in Section~\ref{sec:weak} we
+represent the multiplier of a relative energy as a signed
+superposition of resolvents. For $p>1$ the stream function symbol
+vanishes at zero. A low-frequency correction to the comparison
+energy keeps it positive there and leaves the equation unchanged.
+Proposition~\ref{prop:weak} applies on every $[0,T']$ with $T'<T$.
+This avoids integrating the divergent strain in \eqref{eq:halflimit}
+up to $T$.
+
+For persistence, the inverse flow shifts the modulus sequence by at
+most $\lceil I(t)/\log 2\rceil$ places, where
+$I(t)=\int_0^t\linf{Du(s)}\dd s$. This gives
+$I'\le C_f(1+I)\log^p(\e+I)$ in Section~\ref{sec:dini}.
+To propagate the scalar Hessian in $L^1$ we need the velocity
+Hessian in $L^2$. Testing the difference between $f$ and its
+mollification at scale $2^{-j}$ against its negative Laplacian
+controls the entire Fourier tail
+\[
+ \int_{|\xi|\ge c2^j}|\xi|^2|\widehat f(\xi)|^2\dd\xi
+          \le C\Omega_j(f)\norm{\Delta f}_1 .
+\]
+Summation by parts absorbs the squared multiplier and also controls
+the tails needed for strong convergence.
+
+For loss, Section~\ref{sec:reverse} starts at the singular trace and
+runs in the time variable $s=T-t$, negating both fields. Thin layers
+at distances of order $2^{-j}$ from zero have initial amplitudes
+$\log\log j/(j\log j\,m(2^j))$ and aspect ratios $1/\log\log j$.
+The scalar series converges in $\mathcal X_a$ while the individual
+positive contributions $q_j(0)$ to the central strain are comparable
+to $1/(j\log j\log\log j)$. The larger layers exert a strain
+$P_j=\sum_{J\le i<j}q_i$ on layer $j$. The contribution of that layer satisfies
+$q'_j=(-b_jP_j+E_j)q_j$, with $b_j\to4$ and $E_j\to0$ uniformly
+in time and in the upper cutoff. The factor four comes from the
+radial derivative of the mixed kernel and the orientation of the
+layers. For $Q_n=\sum_{j=J}^n q_j$ the identity
+\[
+         2\sum_{j=J}^n q_jP_j=Q_n^2-\sum_{j=J}^n q_j^2
+\]
+leads to the differential inequalities \eqref{eq:ric}. They give
+$\lim_{s\downarrow0}s\lim_{n\to\infty}Q_n(s)=1/2$.
+Control of the gradient on each annulus yields the same constant
+for the spatial supremum.
+
+\subsection{Early growth from smooth data}
+
+For smooth data we give a separate result on the velocity gradient.
+A smooth solution on a closed interval has jointly smooth fields,
+with one-sided time derivatives at the endpoints and all spatial
+Schwartz seminorms of the scalar uniformly bounded.
+For the quantitative bounds below put
+\[
+ |x|_\square=\max(|x_1|,|x_2|),\qquad
+ \mathcal L(u)=\sup_x\norm{Du(x)}_{\square\to\square}.
+\]
+We use the multilinear norm induced by $|\cdot|_\square$ for $D^b g$
+in $L^1$ and the sum of squares of all partial derivatives in
+\begin{equation}\label{eq:velocity-energy}
+ \mathcal E_m(g)=\int_{\R^2}|\xi|^2m(|\xi|)^2|\widehat g(\xi)|^2\dd\xi
+   =(2\pi)^2\norm{D^2 V_m g}_2^2 .
+\end{equation}
+
+\begin{theorem}[Early inflation with a prescribed lifespan]\label{thm:pulse}
+Fix either family with $p>0$. Let $S,\eps,B>0$. There is a real
+$f\in C_c^\infty(\R^2)$, odd in both coordinates and zero near the
+origin, with a smooth solution on $[0,S]$. At some $0<T<S$ one has
+\begin{align}
+ &(B+2)T<\eps,\qquad
+ \mathcal L(u(0))\le\eps,\qquad \mathcal L(u(T))>B,\label{eq:pulse}\\
+ &\sup_{0\le t\le T}\mathcal L(u(t))\le B+2,\qquad
+ \sup_{0\le t\le T}\mathcal E_m(\theta(t))\le\eps .\label{eq:pulseE}
+\end{align}
+Throughout $[0,S]$ the scalar vanishes for $|x|_\square\ge\eps$, and
+\[
+ \max\big\{\linf{\theta(t)},\linf{u(t)},\norm{\theta(t)}_1,
+   \norm{D\theta(t)}_1,\norm{D^2\theta(t)}_1\big\}\le\eps .
+\]
+One can in addition keep $\linf{\operatorname{curl}u(t)}\le\eps$ on
+$[0,S]$ and $\norm{u(t)}_{H^2}\le\eps$ on $[0,T]$.
+\end{theorem}
+
+In particular $\int_0^T\mathcal L(u(t))\dd t<\eps$. The scalar
+$W^{2,1}$ bounds hold through $S$. Corollary~\ref{cor:weakmod}
+also gives smallness of the modulus sum with weights
+$m(2^{j+1})-m(2^j)$, which for $\mone_1$ gives ordinary Dini
+smallness. In general these weights can be much smaller than the
+$m(2^j)$ needed to sum the full velocity gradient.
+
+For planar Euler, Elgindi and Masmoudi~\cite[Theorem~7.1]{EM}
+proved $C^1\cap L^2$ velocity norm inflation for smooth compact
+data. Bourgain and Li~\cite[Theorem~1.5]{BL} proved strong
+ill-posedness in integer $C^k$ spaces. For periodic Euler,
+Jo and Kim~\cite[Theorem~A]{JoK} found a single initial velocity
+in $C^1\cap H^2$ for which both norms become unbounded on every
+initial time interval. Their use of an angular cancellation in a
+region stirred by a separate component is relevant to the annuli below.
+Theorem~\ref{thm:pulse} keeps the $H^2$
+norm small through the increase in the Lipschitz seminorm for
+each of the enhanced laws. Related constructions for different
+velocity laws include the critical Sobolev results of Kwon~\cite{Kwon}
+for logarithmic weakening of the Euler multiplier and Jeong and
+Kim~\cite{JK} for SQG.
+
+In Section~\ref{sec:pulse} we insert successive annuli into an Euler
+solution. Each annulus contributes zero initial strain at the origin
+and acquires strain proportional to a small accumulated deformation.
+Its energy cost is quadratic in its amplitude. We then transfer the finite
+construction to \eqref{eq:model}. Proposition~\ref{prop:shadow}
+shows that the law with symbol $m(Lr)/m(L)$ converges to Euler along
+smooth solutions on any prescribed finite interval. Returning to the
+original multiplier scales the initial scalar to $f(L\,\cdot)/m(L)$
+and preserves physical time. The companion paper~\cite{Companion}
+studies the time required for growth of the scalar gradient from
+smooth data. The proofs here are independent of that work.

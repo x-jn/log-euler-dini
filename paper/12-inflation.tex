@@ -1,0 +1,306 @@
+\section{Velocity gradient inflation on a prescribed time interval}\label{sec:pulse}
+
+We first establish the Euler limit. We then work entirely in the
+Euler equation to construct the reference motion. Two different
+scales enter this argument. The scale of an inserted Euler annulus
+is chosen after all larger annuli have been fixed. The dilation
+that transfers the construction to \eqref{eq:model} is chosen last.
+
+\subsection{A limit on fixed time intervals}
+
+\begin{proposition}\label{prop:shadow}
+Let $f\in C_c^\infty(\R^2)$ and let $(\theta,u)$ be its Euler
+solution, with the sign in \eqref{eq:fourier}. For $m$ as in
+\eqref{eq:families} put
+\[
+ n_L(r)=\frac{m(Lr)}{m(L)},\quad
+ g_L(x)=\frac{f(Lx)}{m(L)},\qquad L\ge1 .
+\]
+For any $S>0$ and all sufficiently large $L$, the smooth
+$n_L$-solution $(\eta_L,v_L)$ with datum $f$ exists on $[0,S]$.
+For each fixed nonnegative integer $k$,
+\begin{equation}\label{eq:shadow}
+ \sup_{0\le t\le S}\big(
+ \norm{\eta_L-\theta}_{C_b^k}+\norm{v_L-u}_{C_b^k}\big)\longrightarrow 0.
+\end{equation}
+There is a common compact support for all the scalars. The solution
+for the original multiplier with datum $g_L$ is
+\begin{equation}\label{eq:back}
+ \Theta_L(t,x)=m(L)^{-1}\eta_L(t,Lx),\qquad
+ U_L(t,x)=L^{-1}v_L(t,Lx).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The change of variables $\xi=L\zeta$ in \eqref{eq:fourier} gives
+\eqref{eq:back} in both directions, including the initial condition.
+For each fixed $L$ this also transfers Proposition~\ref{prop:local}.
+For $r>0$, $n_L(r)\to1$ and, uniformly for all sufficiently large $L$,
+\[
+  0<n_L(r)\le1\quad(r\le1),\qquad n_L(r)\le2\sqrt r\quad(r\ge1).
+\]
+Indeed $m(4s)\le2m(s)$ for $s$ sufficiently large. Iterate and use
+monotonicity. The kernels for $n_L$ are $K(L^{-1}x)/(L m(L))$.
+By \eqref{eq:globalK} their absolute values are bounded by
+$C|x|^{-3/2}$ for $|x|\le1$ and by $C|x|^{-1}$ otherwise.
+The same estimates with an extra factor $|x|^{-k}$ hold for the
+derivatives of order $k$. Thus \eqref{eq:soft} is uniform.
+By conservation of mass in absolute value and of amplitude, the
+speeds are bounded, hence so are the support radii through time $S$
+for as long as the solutions exist.
+
+For every fixed $k$, the quantity
+\[
+ b_L=\sup_{[0,S]}\norm{(V_{n_L}-V_1)\theta(t)}_{C_b^k}
+\]
+tends to zero by dominated convergence. In the Fourier integral one
+can take a majorant $C_{k,S}|\xi|^{-1}(1+|\xi|)^{-3}$ for the whole
+interval by the uniform Schwartz bounds. On the common support
+class, \eqref{eq:soft} bounds $V_{n_L}$ on each $C_b^k$.
+For $w=\eta_L-\theta$ we have
+\[
+ (\partial_t+v_L\cdot\nabla)w
+    =-(V_{n_L}w+(V_{n_L}-V_1)\theta)\cdot\nabla\theta .
+\]
+Take $k\ge1$. As long as $\norm w_{C_b^k}\le1$, all velocity
+derivatives through order $k$ are bounded independently of $L$.
+After differentiating up to $k$ times, each transport commutator
+contains at least one derivative on $v_L$ and at most $k$ on $w$.
+Integration along the characteristics of $v_L$ gives
+\[
+ \norm{w(t)}_{C_b^k}
+ \le C_{S,k}\int_0^t(\norm{w(s)}_{C_b^k}+b_L)\dd s .
+\]
+Gronwall improves the unit bound to $C'_{S,k}b_L<1/2$ for large $L$.
+Thus neither a first contact nor a finite maximal endpoint before or
+at $S$ is possible, using continuation at bounded first derivative.
+This proves \eqref{eq:shadow}.
+\end{proof}
+
+The energy has the exact critical scaling
+$\mathcal E_m(\Theta_L(t))=\mathcal E_{n_L}(\eta_L(t))$.
+In particular
+\begin{equation}\label{eq:energy-limit}
+ \sup_{[0,S]}\left|\mathcal E_m(\Theta_L(t))-
+                    (2\pi)^2\norm{\nabla\theta(t)}_2^2\right|\to0 .
+\end{equation}
+Indeed the Fourier transforms converge uniformly by common support and
+\eqref{eq:shadow}, and the contribution of $|\xi|\ge R>1$ is bounded
+by $C/R$ times a uniform fourth Fourier moment, using $n_L^2\le4|\xi|$
+there and Plancherel. On the remaining ball apply dominated
+convergence to the symbol error. No mean condition is used.
+
+\subsection{A balanced Euler annulus}
+
+In this subsection and the next, use $m=1$. All scalars in the
+construction are smooth, compactly supported off zero and odd in
+both coordinates. At the origin the velocity vanishes, its derivative
+is $\operatorname{diag}(-q,q)$, and
+\begin{equation}\label{eq:moment}
+ q(t)=\mathcal H(\theta(t)),\qquad
+ \mathcal H(g)=\frac1\pi\int_{\R^2}
+       \frac{x_1x_2}{|x|^4}\,g(x)\dd x,\qquad
+ b(t)=\int_0^t q(s)\dd s .
+\end{equation}
+This follows directly from $K_E=-Jx/(2\pi|x|^2)$. At each fixed
+finite time the support still misses a neighborhood of zero.
+
+Let $\chi\in C_c^\infty((1,9))$ be nonnegative and nonzero. Take
+\[
+ F(x)=(x_1^2-x_2^2)x_1x_2\chi(|x|^2),\qquad
+ D_s(x)=(\e^s x_1,\e^{-s}x_2).
+\]
+Then for some $d>0$,
+\begin{equation}\label{eq:response}
+ \mathcal H(F)=0,\qquad
+ \mathcal H(F\circ D_s)\ge d s\quad(0\le s\le1).
+\end{equation}
+Exchange the coordinates for the first identity. For the second,
+change variables by $D_s$ and average the resulting integrand with
+its coordinate exchange. Put $P=\e^{-2s}x_1^2+\e^{2s}x_2^2$ and
+$Q=\e^{2s}x_1^2+\e^{-2s}x_2^2$. The averaged integrand is
+\[
+ \frac{(x_1x_2)^2\chi(|x|^2)}{2\pi}
+ (x_1^2-x_2^2)^2(\e^{2s}-\e^{-2s})
+ \frac{P+Q}{P^2 Q^2}.
+\]
+On the support the last ratio is bounded below by a positive
+constant, proving the assertion.
+
+\begin{lemma}\label{lem:insert}
+There is a constant $C$ depending only on $F$ with the following
+property. Consider an Euler solution as above with initial scalar
+$f$, on $[0,T]$ with $\mathcal L(u(t))\le M$, $M\ge1$, $MT\le1$.
+Fix $c>0$. For every sufficiently large $l$, let $(\eta,v)$ be the
+Euler solution with initial scalar $f+cF(l\,\cdot)$. If
+$\mathcal L(v(t))\le M$ on this interval too, then
+\begin{equation}\label{eq:insert}
+ \left|\mathcal H(\eta(t))-q(t)
+    -c\mathcal H(F\circ D_{b(t)})\right|\le Cc^2 t \qquad(0\le t\le T).
+\end{equation}
+The threshold for $l$ may depend on the reference solution, $M,T,c$.
+\end{lemma}
+
+\begin{proof}
+The origin is fixed. In either flow, the distance in maximum norm to
+the origin changes by a factor between $1/3$ and $3$ between any two
+times. Split $\eta=g+h$ into the transports by $v$ of $f$ and of
+$cF(l\,\cdot)$, respectively. Thus $g$ and $\theta$ have supports
+in a fixed annulus outside zero, while $h$ is supported in a fixed
+annulus in the variable $z=lx$. Write $C_*$ for constants that may
+depend on the reference. Direct integration of $|K_E|$ gives
+\[
+ \linf{V_1h}\le Cc/l,\qquad
+ \sup_{\supp\nabla\theta(t)}|V_1h|\le C_*c/l^2,\qquad
+ \linf{V_1(g-\theta)}\le C_*\linf{g-\theta}.
+\]
+Since $(\partial_t+v\cdot\nabla)(g-\theta)=(u-v)\cdot\nabla\theta$,
+Gronwall gives
+\[
+ \linf{g(t)-\theta(t)}+|\mathcal H(g(t)-\theta(t))|\le C_*ct/l^2.
+\]
+In particular, for $|z|_\square$ bounded by any fixed constant
+depending only on $F$, Taylor's theorem at zero gives
+\[
+ |l v(t,z/l)-Du(t,0)z|_\square
+   \le Cc+C_*(ct+1)/l \le C'c
+\]
+for large $l$. Here $C'$ is independent of the reference.
+
+Let $X(s;t,z)$ be the backward characteristic for the scaled velocity
+$l v(s,\cdot/l)$ ending at $z$. Whenever either
+$h(t,z/l)$ or $F(D_{b(t)}z)$ is nonzero, $z$ belongs to a fixed
+annulus, since $|b|\le1$. The entire path lies in a fixed ball.
+Variation of constants for the diagonal linear system, whose
+propagator has norm at most $\e^{MT}$, now gives
+\[
+ |X(0;t,z)-D_{b(t)}z|_\square\le Cct.
+\]
+It follows that $|h(t,z/l)-c F(D_{b(t)}z)|\le Cc^2t$. Integrate
+against the kernel in \eqref{eq:moment} on the fixed annulus and
+use its dilation invariance including area. Taking $l$ large enough
+that $C_*/l^2\le c$ absorbs the exterior error as well.
+\end{proof}
+
+\subsection{A finite iteration with a critical energy bound}
+
+Write $E(f)=\int\norm{Df(x)}_{\square\to\R}^2\dd x$.
+Given $a,M>0$ with $a<1\le M$, we show that some smooth Euler
+solution of the above type satisfies
+\begin{equation}\label{eq:pulseEuler}
+ \mathcal L(u(0))<a,\quad E(f)\le a,\quad
+ \mathcal L(u(t_*))>M
+\end{equation}
+for an arbitrarily short positive time $t_*$. Start from a small
+positive multiple of $x_1x_2\chi(|x|^2)$ with initial velocity
+gradient and energy at most $a/4$. Since $q(0)>0$, there are
+$\beta,T>0$ with $q(t)\ge\beta$ on $[0,T]$. Shorten $T$ as desired
+so that $MT\le1$.
+
+Suppose that every solution from the stated class satisfying the
+first two bounds in \eqref{eq:pulseEuler} stays below or at $M$
+through $T$. We will maintain
+\[
+ \mathcal L(u(0))<a,\quad 0<q(0)\le a/4,\quad
+ q(t)\ge\beta\quad(0\le t\le T),\qquad
+ E(f)\le a/4+\frac{a}{4M}q(T).
+\]
+In particular $E(f)\le a/2$ under the cap. Choose $c>0$ so small
+that
+\begin{align*}
+ c\,\mathcal L(V_1F)&<a/4,\qquad Cc\le d\beta/2,\\
+ c^2 E(F)&\le\min\{a/4,(a/(4M))c d\beta T/2\}.
+\end{align*}
+This $c$ is kept fixed. For large enough $l$ the supports are
+disjoint, so $E(f+cF(l\,\cdot))=E(f)+c^2E(F)$ exactly.
+The initial velocity differential acquires the term $c D(V_1 F)(lx)$.
+It vanishes at zero by \eqref{eq:response}. On a neighborhood of
+zero the old differential has norm at most $a/2$. Off this
+neighborhood the new term tends to zero uniformly by decay, so it
+fits into the strict margin of the old bound. Thus the perturbed
+solution satisfies both initial inequalities in \eqref{eq:pulseEuler}
+and hence has the same cap. Now $1\ge b(t)\ge\beta t$ for the
+reference. By \eqref{eq:response} and Lemma~\ref{lem:insert}, the
+new rate is at least $q(t)+c d\beta t/2$. This preserves all four
+bounds and increases the terminal rate by a fixed positive amount.
+Finitely many iterations contradict the cap. This proves
+\eqref{eq:pulseEuler}.
+
+\subsection{Return to the prescribed multiplier}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pulse}]
+Take $M=B+1$ in \eqref{eq:pulseEuler}. By choosing the window
+short, arrange $t_*<S$ and $(B+2)t_*<\min(1,\eps)$. Stop at the
+first time $T$ that the Euler velocity gradient norm reaches $B+1$.
+Continuity and attainment at this level follow from joint smoothness
+and uniform decay of the differential at infinity, since the support
+of $\theta$ is bounded on $[0,S]$. The Euler solution continues
+through $S$ independently of this choice. Up to $T$ the inverse flow
+has Lipschitz constant at most $\e$ in maximum norm, hence
+\[
+ \norm{\nabla\theta(t)}_2^2\le E(\theta(t))\le \e^2 E(f)
+\]
+by area preservation. Also $\linf{\theta(t)}\le2a$ throughout
+$[0,S]$, by the initial Euler curl identity and transport.
+
+Now use Proposition~\ref{prop:shadow} with this fixed reference.
+The differential of $U_L$ is $Dv_L(t,Lx)$.
+The uniform approximation gives \eqref{eq:pulse} and the first
+bound in \eqref{eq:pulseE} when $a$ is sufficiently small and $L$
+is sufficiently large, in this order. It also gives
+$\linf{\operatorname{curl} U_L}\le 2a+o(1)$ up to $S$.
+By \eqref{eq:energy-limit} the squared homogeneous $H^2$ norm is
+at most $\e^2a+o(1)$ up to $T$. Meanwhile
+$\linf{U_L}=O(L^{-1})$, the scalar support radius is $O(L^{-1})$,
+$\linf{\Theta_L}=O(m(L)^{-1})$, and for $b=0,1,2$,
+\[
+ \norm{D^b\Theta_L}_1=\frac{L^{b-2}}{m(L)}\norm{D^b\eta_L}_1=o(1)
+\]
+uniformly up to $S$.
+
+To recover the inhomogeneous velocity norm, for $|\xi|\ge1$ use
+$(1+|\xi|^2)^2\le4|\xi|^4$. At lower frequencies,
+$\widehat{\Theta_L}(t,0)=0$ by oddness and
+$|\widehat{\Theta_L}(t,\xi)|\le C L^{-1}\norm{\Theta_L(t)}_1|\xi|$.
+Since $m(r)\le1$ for $r\le1$, \eqref{eq:fourier} bounds the
+low-frequency energy by $o(1)$. Taking $a$ small enough also for
+$4\e^2a<\eps^2$ gives the last assertion. This completes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:weakmod}
+The same solutions may be chosen to satisfy
+\begin{equation}\label{eq:difference-weight}
+ \sup_{0\le t\le S}\sum_{j\ge0}
+    \big(m(2^{j+1})-m(2^j)\big)\Omega_j(\Theta_L(t))\le\eps.
+\end{equation}
+For $m=\mone_1$ this gives smallness in the ordinary Dini norm
+throughout $[0,S]$ after reducing the tolerance.
+\end{corollary}
+
+\begin{proof}
+Choose $J$ with $L\le 2^J<2L$.
+The part with $j<J$ is at most $4a\,m(2^J)/m(L)$, by transport
+and telescoping. For $j=J+k$, the spatial gradient bound on
+$\eta_L$ gives an upper bound on the summand of
+\[
+ C_f 2^{-k}\big(n_L(2^{J+k+1}/L)-n_L(2^{J+k}/L)\big).
+\]
+For each fixed $k$ the difference tends to zero by monotonicity and
+slow variation. The estimate $n_L(r)\le2\sqrt r$ for $r\ge1$
+bounds the series by a summable geometric series independent of $L$.
+This proves \eqref{eq:difference-weight}. For the single logarithm
+the increments are between $\log(5/2)$ and $\log4$.
+\end{proof}
+
+There is also a direction of large compression. Apply
+Theorem~\ref{thm:pulse} at threshold $2B+\eps$. For any trace-free
+matrix $D$ with $|D_{21}-D_{12}|\le\eps$, if $e^T D e\ge-B|e|^2$
+on the two axes and the two diagonals, then $|D_{11}|\le B$ and
+$|D_{12}+D_{21}|\le2B$. Its maximum row sum is at most
+$2B+\eps/2$. Hence at some point at time $T$ one of the four
+directions satisfies $e^TDu\,e<-B|e|^2$.
+
+The weight in \eqref{eq:difference-weight} measures changes of the
+symbol between scales. The corresponding direct bound on the full
+velocity derivative uses $m(2^j)$ itself, as in \eqref{eq:mod-band}.
+This distinction matters even for a logarithm.

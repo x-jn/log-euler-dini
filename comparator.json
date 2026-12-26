@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LogEuler.Plane.Verified.local_theory",
+    "LogEuler.Plane.Verified.double_regular",
+    "LogEuler.Plane.Verified.persistence",
+    "LogEuler.Plane.Verified.weak_uniqueness",
+    "LogEuler.Plane.Verified.physical_uniqueness",
+    "LogEuler.Plane.Verified.logarithmic_loss",
+    "LogEuler.Plane.Verified.single_loss",
+    "LogEuler.Plane.Verified.double_logarithmic_loss",
+    "LogEuler.Plane.Verified.euler_limit",
+    "LogEuler.Plane.Verified.euler_inflation",
+    "LogEuler.Plane.Verified.velocity_inflation",
+    "LogEuler.Plane.Verified.early_inflation",
+    "LogEuler.Plane.Verified.directional_strain",
+    "LogEuler.Plane.Verified.energy_convergence",
+    "LogEuler.Plane.Verified.inhomogeneous"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

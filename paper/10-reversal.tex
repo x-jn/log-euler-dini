@@ -1,0 +1,371 @@
+\section{A single rough datum with finite-time loss of Lipschitz velocity}
+\label{sec:reverse}
+
+Fix $a\in[0,1]$. In this section $m=\mone_p$ with $p>0$ or
+$m=\mtwo_p$ with $p>a$. We construct the solution in the second
+part of Theorem~\ref{thm:dini}. Start at the singular trace and
+evolve in a time variable $s$ from zero to $T$. We will reverse
+time and negate both fields at the end. We first work with smooth
+finite sums. All constants in the estimates will be independent
+of the last retained index.
+
+\subsection{Supports, amplitudes and the direction of the strain}
+
+Let $\phi\in C^\infty_c(\R^2)$ be odd in each coordinate,
+nonnegative in the first quadrant and of maximum one there.
+Choose its support in $(1,6/5)^2$ and the three reflected squares.
+For all sufficiently large integers $j$ put
+\begin{equation}\label{eq:layers}
+ \begin{gathered}
+ r_j=2^{-j},\quad N_j=m(2^j),\quad l_j=\log\log j,\quad
+ \rho_j=l_j^{-1},\quad A_j=\frac{l_j}{j\log j\,N_j},\\
+ F_j(x)=A_j\phi\!\left(\frac{x_1}{\rho_j r_j},\frac{x_2}{r_j}\right).
+ \end{gathered}
+\end{equation}
+The supports are disjoint. For $J\le j\le K$ let $f_j(s)$ be
+the transport of $F_j$ by the common smooth solution starting
+at $\sum_{j=J}^K F_j$. Set $v_j=V_m f_j$ and $v=\sum v_j$.
+Area, sign and both reflections are preserved for each layer by
+the common flow. For a constant $D>2$, to be fixed before $J$,
+write $G_j=l_j^D$. Work on an interval in $[0,T]$ where
+\begin{equation}\label{eq:tube}
+ r_j/G_j\le |x_i|\le G_j r_j
+ \quad(i=1,2,\ x\in\supp f_j(s)),\qquad
+ \linf{\nabla f_j(s)}\le A_j G_j/r_j.
+\end{equation}
+These bounds hold strictly at $s=0$ once $J$ is large enough.
+We choose it so all supports are in the sign disk of
+\eqref{eq:hr}. By symmetry, incompressibility and
+Proposition~\ref{prop:mixed},
+\[
+ Dv_j(s,0)=\operatorname{diag}(-q_j(s),q_j(s)),\qquad
+ q_j(s)=\int |x_1x_2|h_*(|x|)|f_j(s,x)|\dd x>0 .
+\]
+Throughout this section $q_j$ denotes a strain, not a squared
+frequency. At $s=0$ the factor $|x_1x_2|$ is comparable to
+$\rho_j r_j^2$ on the support. Changing variables in \eqref{eq:layers}
+and using \eqref{eq:hr} gives
+\begin{equation}\label{eq:seed}
+ q_j(0)\asymp A_j N_j\rho_j^2
+       =\frac1{j\log j\log\log j}.
+\end{equation}
+In particular the initial sum of these rates is unbounded as
+$K\to\infty$.
+
+\subsection{A uniform estimate on each annulus}
+Write $P_j=\sum_{J\le i<j}q_i$ and set unretained layers equal to
+zero, including in the estimates below. Denote by
+$B_j=\operatorname{diag}(-P_j,P_j)$ the linear field derivative
+created at the center by the larger layers.
+
+\begin{lemma}\label{lem:shell}
+Under \eqref{eq:tube}, after increasing $J$ depending on $D$,
+\begin{align}
+ \linf{v_i}&\le C A_iN_i r_i,\qquad
+ \linf{Dv_i}\le C A_iN_i(1+G_i),\label{eq:oneband}\\
+ |Dv(s,x)-B_j(s)|_{\rm op}&\le j^{-2/3}
+  \quad\text{if }\ r_j/(2G_j)\le |x|\le 3G_j r_j,\qquad j\ge J .
+ \label{eq:shell}
+\end{align}
+In \eqref{eq:shell} we can retain any subset of indices in both
+sums on the given supports. The same bound holds also for $j\ge J/2$
+provided $J$ is sufficiently large. On the support of the $j$th
+layer one has
+\begin{equation}\label{eq:quotient}
+ \left|\frac{v^{(1)}(s,x)}{x_1}+P_j(s)\right|
+ +\left|\frac{v^{(2)}(s,x)}{x_2}-P_j(s)\right|\le j^{-1/2},
+\end{equation}
+where $v^{(1)},v^{(2)}$ designate the two components of the total
+velocity.
+\end{lemma}
+
+\begin{proof}
+For \eqref{eq:oneband} split the velocity kernel by a smooth
+cutoff at $r_i$. The inner part has $L^1$ norm at most $C r_i N_i$
+by \eqref{eq:globalK} and \eqref{eq:moderate}. Put the derivative
+on the scalar for this part. The outer part and its first derivative
+are bounded respectively by $C N_i/r_i$ and $C N_i/r_i^2$,
+including the cutoff terms. Use
+$\norm{f_i(s)}_1\le C A_i r_i^2$ by transport.
+
+If $|x|\le r_i/(2G_i)$, every point of the segment to zero is
+separated from the layer by at least $r_i/(2G_i)$. Thus
+\[
+ |Dv_i(s,x)-Dv_i(s,0)|_{\rm op}
+      \le C A_i N_i G_i^3 |x|/r_i .
+\]
+Here $m(2G_i/r_i)\le C N_i$ follows directly from the logarithms
+since $\log G_i=o(i)$. If $|x|\ge4 G_i r_i$,
+\[
+ |Dv_i(s,x)|_{\rm op}\le C A_iN_i (r_i/|x|)^2 .
+\]
+For a point in \eqref{eq:shell}, put $d_j=\lceil10\log_2 j\rceil$
+and apply the first bound for $i<j-d_j$ and the second for $i>j+d_j$.
+These ranges are valid since $G_i r_i$ is eventually decreasing and
+$G_{j\pm d_j}/G_j\to1$. Using $A_i N_i\le1$, the errors sum to at
+most $C(G_j^4 2^{-d_j}+G_j^2 2^{-2d_j})$ by geometric summation.
+The middle indices, including any subtracted central derivatives,
+cost at most $C l_j(1+G_{2j})/j$ by \eqref{eq:oneband}.
+All three terms are $o(j^{-2/3})$ for fixed $D$. This argument
+works for $j\ge J/2$ by taking $J$ sufficiently large, with omitted
+indices contributing zero. To get \eqref{eq:quotient} integrate
+each diagonal derivative from its corresponding axis. The other
+coordinate has magnitude at least $r_j/G_j$ on this segment, so it
+stays in the annulus.
+\end{proof}
+
+\subsection{The evolution of the rates}
+
+At a point of the moving support of layer $j$, equation
+\eqref{eq:quotient} and $P_j\ge0$ give
+\[
+ |x_1(s)/x_2(s)|\le 2\rho_j\exp(2T j^{-1/2}).
+\]
+Let $r=|x|$. Along the same trajectory the logarithmic derivative of
+the positive integrand weight $|x_1x_2|h_*(r)$ is
+\[
+ \frac{rh_*'(r)}{h_*(r)}
+       \frac{x_2^2-x_1^2}{r^2}\,P_j+O(j^{-1/2}).
+\]
+Here the two terms in the logarithmic derivative of $|x_1x_2|$
+cancel to the indicated accuracy. Differentiating the integral for
+$q_j$ in material coordinates is legitimate since this layer stays
+off both axes. By \eqref{eq:hr} we obtain
+\begin{equation}\label{eq:qd}
+ q_j'=(-b_j P_j+E_j)q_j,\qquad
+ 3\le b_j\le5,\quad b_j\to4,\quad |E_j|\le C j^{-1/2},
+\end{equation}
+uniformly in the upper index and in time, for $J$ sufficiently large.
+Consequently $q_j(s)\le2q_j(0)$ on the interval in question.
+
+The sum of the initial rates through $j$ is at most
+$C\log l_j$ by \eqref{eq:seed}. Thus on each layer the operator
+norm of the velocity gradient and the two absolute logarithmic
+coordinate velocities are at most $C_0\log l_j$. The constant $C_0$
+can be fixed independently of $D,T$ and $J$ since the only requirements
+on the errors were met by increasing $J$. Integrating the coordinate
+and gradient equations costs at most $l_j^{C_0T}$. Choose first
+$D>C_0T+3$, then $J$ sufficiently large. Initial gradients are
+bounded by $C A_j l_j/r_j$ and the initial coordinates have magnitudes
+between $r_j/l_j$ and $2r_j$. Thus the assumed estimates
+\eqref{eq:tube} improve by a factor of two on both sides. A first
+failure of the bounds is impossible. For any finite $K$ the scalar
+gradient remains bounded under these estimates. Continuation proves
+that each finite solution is smooth through $T$.
+
+\subsection{Separation, second derivatives and strong limits}
+
+The bounds on the moving layers imply separation, even though the
+radial intervals in \eqref{eq:tube} overlap. Initially the distance
+from the $j$th support to all others is at least $c r_j$, as is
+seen from the absolute vertical coordinates. At every time, a ball
+of radius $r_j/(4G_j)$ about any one trajectory on that support
+lies in the annulus in \eqref{eq:shell}. Throughout this ball
+$|Dv|_{\rm op}\le C_0\log l_j$, increasing $C_0$ harmlessly
+for this estimate. Apply the differential inequality for separation
+from any other trajectory starting at its last entry into the ball
+moving with the first one. The two supports are therefore separated
+by at least
+\begin{equation}\label{eq:gap}
+ d_j=c r_j l_j^{-D-C_0T}.
+\end{equation}
+
+For each fixed $j$, on its support the velocity of all other layers
+has derivatives of every fixed order bounded independently of $K$.
+Use \eqref{eq:gap}, the off-origin kernel bounds and the uniform
+mass. For the self-interaction use \eqref{eq:soft}. Successive
+spatial differentiation of the transport equation gives uniform
+bounds on derivatives of $f_j$ of every order at fixed $j$. Indeed
+the new highest derivative enters linearly and the lower ones are
+already bounded. Outside the support the bounds hold trivially.
+One more spatial derivative gives time equicontinuity of each
+fixed spatial derivative.
+
+We need a quantitative Hessian bound as $j\to\infty$. On the $j$th
+support, the contribution to $D^2 v$ from layers $i\ge j/2$, $i\ne j$,
+is at most
+\[
+ C A_j\int_{d_j}^1 r^{-2}m(1/r)\dd r+C
+    \le C A_j N_j/d_j+C\le C/r_j .
+\]
+The first inequality uses disjoint supports and
+$\sup_{i\ge j/2} A_i\le C A_j$. The second uses
+$m(1/d_j)\le C N_j$, and the last follows from
+$A_jN_j=l_j/(j\log j)$, which absorbs every fixed power of $l_j$.
+Larger layers with $i<j/2$ are at distance at least $r_i/(2G_i)$.
+Their sum is bounded by $C\sum_{i<j/2} A_i N_iG_i^3/r_i\le C/r_j$.
+For the same layer, a cutoff at $r_j$ as in \eqref{eq:oneband}
+gives
+\[
+ \linf{D^2 v_j}\le C r_j N_j\linf{D^2 f_j}+C A_j N_j/r_j .
+\]
+The analogue of \eqref{eq:Heq} along trajectories of $v$, with
+$H=D^2 f_j$, thus gives for $B_j^*=r_j^2\linf{D^2 f_j}/A_j$,
+in integral form,
+\[
+ (B_j^*)'\le C(\log l_j+A_jN_jG_j)B_j^*+C G_j,\qquad
+ B_j^*(0)\le C l_j^2 .
+\]
+Gronwall gives $B_j^*\le C l_j^b$ for some fixed $b$ depending
+on the parameters but independent of $j,K$. Since the area of
+each support is at most $C r_j^2$, we have
+\begin{equation}\label{eq:w21}
+ \sup_s\norm{f_j(s)}_{W^{2,1}}\le C A_j l_j^{b'}
+\end{equation}
+with another fixed exponent $b'$. This is summable. In the double
+case use $N_j\asymp(\log j)^p$ with $p>0$, and in the single case
+use $N_j\asymp j^p$.
+
+For a sum over any subset $I$ of indices $j\ge n\ge J$, at most
+two layers contribute to a spatial difference. Hence
+\[
+ \Omega_k\left(\sum_{j\in I} f_j(s)\right)
+  \le C\sup_{j\ge n} A_j\min(1,G_j2^{j-k})
+  \le\begin{cases} C A_n & (k<n),\\ C A_k G_k & (k\ge n). \end{cases}
+\]
+Indeed $A_j$ decreases eventually and for $j\le k$ the ratio
+$A_j/A_k$ is bounded by a fixed polynomial in $1+k-j$. This
+follows from \eqref{eq:moderate} and $k/j\le1+k-j$.
+The $\mathcal D_a$ norm is therefore at most
+\begin{equation}\label{eq:dinineg}
+ C n L_n^a A_n+C\sum_{k\ge n} L_k^a A_k G_k \longrightarrow0 .
+\end{equation}
+For the double powers the series is controlled by
+$C\sum l_k^{D+1}/[k(\log k)^{1+p-a}]$, which converges precisely
+in the range used here. For the single powers there is an extra
+factor $k^{-p}$ relative to $1/k$, so it converges for every $p>0$.
+
+By diagonal selection each fixed $f_j$ converges along a subsequence
+$K\to\infty$ in the continuous-time topology for every spatial $C^k$
+norm. Denote the limits by the same letters. The uniform tails
+\eqref{eq:w21} and \eqref{eq:dinineg} give convergence of the sums
+in $C([0,T],\mathcal X_a)$. Write $F_*=\sum_{j\ge J} f_j$ for the
+limiting scalar curve. Choosing $J$ large enough at the outset makes
+the norms of both the sums and the limit less than $\varepsilon$.
+All supports remain in a single compact disk. The velocities converge
+uniformly by \eqref{eq:soft} and with all spatial derivatives on
+compact sets off zero by separation from the tail. The equation passes
+in distributions. Off zero the scalar is locally a finite sum.
+The identities on each fixed layer also pass to the limit. In
+particular the rate equation \eqref{eq:qd} holds, since its weighted
+integrals involve $f_j$ and $v$ on a fixed region away from zero.
+Every layer attains its amplitude $A_j$ at distance at most
+$2G_j r_j$ from zero, since this is true of every finite solution
+and the distinct layers remain separated. Since $F_*(s,0)=0$,
+no positive power of the distance bounds its increment from zero
+at any time.
+
+\subsection{The time law at the singular point}
+
+For the limiting layers put $Q_n=\sum_{j=J}^n q_j$. For every
+$0<\delta<1$ there is $C_\delta>0$, independent of $n,s$, with
+\begin{equation}\label{eq:ric}
+        |Q'_n+2Q_n^2|\le\delta Q_n^2+C_\delta Q_n .
+\end{equation}
+Indeed $2\sum_{j=J}^n q_j P_j=Q_n^2-\sum_{j=J}^n q_j^2$ and
+$\sum q_j^2\le C Q_n$ by \eqref{eq:seed} and $q_j(s)\le2q_j(0)$.
+Use $|b_j-4|\le 2\delta$ for all sufficiently large indices in
+\eqref{eq:qd}. The remaining finitely many $P_j$ are uniformly
+bounded, so their terms cost at most $C_\delta Q_n$.
+
+All $Q_n$ are positive. Divide by $Q_n^2$ and integrate the two
+linear inequalities for $1/Q_n$ to obtain, writing $C=C_\delta$,
+\begin{equation}\label{eq:squeeze}
+ (2-\delta)\frac{1-\e^{-Cs}}{C}+\frac{\e^{-Cs}}{Q_n(0)}
+ \le \frac1{Q_n(s)}
+ \le (2+\delta)\frac{\e^{Cs}-1}{C}+\frac{\e^{Cs}}{Q_n(0)} .
+\end{equation}
+Since $Q_n(0)\to\infty$, the increasing limit $Q(s)$ is finite for
+$s>0$. Taking $n\to\infty$, then $s\downarrow0$, then
+$\delta\downarrow0$ in \eqref{eq:squeeze} yields
+\begin{equation}\label{eq:Q}
+                      \lim_{s\downarrow0}s Q(s)=1/2 .
+\end{equation}
+
+For $s\ge s_0>0$ the rate sums converge uniformly by
+$q_j(s)\le2q_j(s_0)$ from \eqref{eq:qd}. To pass to the full
+velocity gradient, for any $n'>n$ the shell estimates give
+\[
+ \sup_x\left|D\sum_{i=n+1}^{n'}v_i(s,x)\right|_{\rm op}
+    \le Q_{n'}(s)-Q_n(s)+o_{n\to\infty}(1)
+\]
+uniformly in $s,n'$. For $0<|x|\le 2^{-n/2}$ use
+\eqref{eq:shell} with a dyadic index $j\ge\lfloor n/2\rfloor$
+and omit all indices outside $(n,n']$. At zero use the central
+identity. For larger distances use the exterior estimate
+$C\sum_{i>n} A_i N_i 2^{n-2i}$. Thus $v\in C((0,T],C_b^1)$.
+The same estimates on the whole sum yield
+\begin{equation}\label{eq:maxQ}
+ Dv(s,0)=\operatorname{diag}(-Q(s),Q(s)),\qquad
+ Q(s)\le\sup_x|Dv(s,x)|_{\rm op}\le Q(s)+C_J.
+\end{equation}
+For the last inequality use \eqref{eq:shell} at small distances
+and the uniform separation of the tail from all points outside
+a fixed smaller disk, with \eqref{eq:oneband} for finitely many
+remaining layers.
+
+At $s=0$, consider the second component of the velocity at $(0,y)$
+divided by $y>0$. Each layer contributes nonnegatively for all small
+$y$. Indeed, pair the two signs of the vertical source coordinate
+$z_2$ to get, for $z_2>0$, the factor
+\[
+  z_1 F_j(z)
+  \left[k\big(\sqrt{z_1^2+(y-z_2)^2}\big)
+       -k\big(\sqrt{z_1^2+(y+z_2)^2}\big)\right]\ge0 .
+\]
+All distances are in the region of strict decrease of $k$ after
+choosing $J$ large. The quotient of each layer tends to $q_j(0)$.
+Taking arbitrarily long finite partial sums proves divergence of
+the quotient for $v(0)$.
+
+Finally set
+\[
+ \theta(t,x)=-F_*(T-t,x),\qquad u(t,x)=-v(T-t,x).
+\]
+Linearity of $V_m$ and the two signs in the nonlinear term give the
+required forward equation. Equations \eqref{eq:Q} and \eqref{eq:maxQ}
+prove \eqref{eq:halflimit}. By \eqref{eq:w21} and the elementary
+embedding $W^{2,1}(\R^2)\subset H^1(\R^2)$, the scalar is bounded
+in $H^1$. For this embedding use the planar inequality
+$\norm g_2\le C\norm{\nabla g}_1$ on the scalar and its first
+derivatives.
+Apply Proposition~\ref{prop:weak} on every $[0,T']$ with $T'<T$.
+Equality at $T$ follows from the continuous distributional traces.
+This completes the proof of Theorem~\ref{thm:dini}.
+
+\begin{corollary}\label{cor:approx}
+In the second part of Theorem~\ref{thm:dini}, the solution just
+constructed can be approximated in $C([0,T],\mathcal X_a)$ by
+solutions with smooth compact data, smooth through $T$.
+The initial velocities converge in $C_b^1$, and in fact the
+velocities converge in $C([0,T'],C_b^1)$ for every $T'<T$.
+The terminal velocity gradients at the origin tend to infinity
+in norm.
+\end{corollary}
+\begin{proof}
+Use the smooth finite sums from the construction along its convergent
+subsequence and apply the same reversal. It remains to obtain
+$C_b^1$ convergence away from $s=0$ uniformly in the upper cutoff.
+The rate bounds \eqref{eq:ric} and \eqref{eq:squeeze} hold with the
+same constants for every partial sum of any finite approximation,
+since \eqref{eq:qd} holds there for each actual layer.
+Take $\delta=1/2$. For $j>J$ integrate the lower bound on $P_j$
+from the right inequality of \eqref{eq:squeeze}, obtaining
+\[
+ \int_0^s P_j(v)\dd v
+ \ge \frac{1}{2+\delta}
+    \log\!\left(1+(2+\delta)P_j(0)(1-\e^{-Cs})/C\right).
+\]
+Thus for $s\ge s_0>0$ the inequality $b_j\ge3$ gives
+\[
+ q_j(s)\le C_{s_0} q_j(0)(1+P_j(0))^{-6/5}.
+\]
+The majorant is summable, since $q_j(0)$ are bounded increments
+of the increasing diverging sum $P_j(0)$. Compare each term with
+a fixed multiple of the integral of $(1+x)^{-6/5}$ over the
+corresponding increment. Apply the preceding derivative estimate
+for tails to the finite solutions. The same-layer convergence in
+smooth spatial norms handles every fixed finite collection.
+Finally the gradient at $s=0$ has norm $\sum_{j=J}^K q_j(0)$
+at the origin, which diverges by \eqref{eq:seed}.
+\end{proof}

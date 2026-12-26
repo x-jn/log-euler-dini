@@ -1,0 +1,87 @@
+% Copyright 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\documentclass[11pt,letterpaper,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in,headheight=15pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,microtype,xcolor}
+\definecolor{link}{RGB}{18,69,104}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdfauthor={Jianuo Xu},
+  pdftitle={A weighted Dini threshold for Lipschitz velocity in logarithmically enhanced planar Euler equations}]{hyperref}
+\urlstyle{same}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1.35em}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sclass}{\mathcal S(\R^2)}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\linf}[1]{\norm{#1}_{\infty}}
+\newcommand{\mone}{m^{(1)}}
+\newcommand{\mtwo}{m^{(2)}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gradsize}{\mathcal M}
+\newcommand{\DQ}{\mathcal D}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\Thit}{\mathcal T}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,#1}}
+\title{\bfseries A weighted Dini threshold for Lipschitz velocity\\[2pt]
+  in logarithmically enhanced planar Euler equations}
+\author{Jianuo Xu}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For inviscid active scalars on the plane we determine when a
+Lipschitz velocity persists in a fixed class of continuous data.
+The class is $W^{2,1}$ with the additional condition
+$\sum_{j\ge0}\log^a(\e+j)\,\omega(2^{-j})<\infty$ on the modulus of
+continuity, where $0\le a\le1$. If the Biot--Savart multiplier is
+$\log^p(1+\log(1+|\xi|^2))$, all data in the class have a global
+solution with continuously differentiable velocity for $0\le p\le a$.
+For $p>a$, and for every positive power of the single logarithm,
+for each prescribed time $T>0$ we construct a single arbitrarily
+small datum whose velocity loses Lipschitz continuity at $T$.
+The scalar remains continuous in the same space up to $T$ and
+the velocity gradient grows as $1/(2(T-t))$. The initial scalar
+in this construction fails every positive H\"older estimate at
+the origin. We also construct smooth data with arbitrarily small
+initial velocity gradient, a prescribed interval of smooth
+existence and arbitrarily large strain early in this interval.
+\end{abstract}
+\begingroup
+\small\tableofcontents
+\endgroup
+\clearpage
+\input{01-introduction}
+\input{02-operators}
+\input{11-uniqueness}
+\input{09-dini}
+\input{10-reversal}
+\input{12-inflation}
+\input{08-formal}
+\input{references}
+\end{document}

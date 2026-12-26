@@ -1,0 +1,156 @@
+\section{Global propagation in weighted Dini spaces}\label{sec:dini}
+
+We prove the first assertion of Theorem~\ref{thm:dini}. Throughout
+this section $m=\mtwo_p$ and $0\le p\le a\le1$. All constants may
+depend on $p$ and $a$. Write $V=V_m$.
+
+\subsection{A modulus bound along the flow}
+
+For $j\ge0$ the cancellation in \eqref{eq:banddu} gives the
+stronger estimate
+\begin{equation}\label{eq:mod-band}
+ \linf{DK_j*f}\le C m(2^j)\Omega_j(f)\le C L_j^p\Omega_j(f).
+\end{equation}
+Indeed $|f(x-y)-f(x)|\le(1+2^j|y|)\Omega_j(f)$ by subdividing
+the segment from $x-y$ to $x$. Integrate against \eqref{eq:dyadic}.
+Use $C2^{2j}\norm f_1$ for the negative bands.
+
+For smooth solutions set $I(t)=\int_0^t\linf{Du(s)}\dd s$ with
+Euclidean operator norms. The inverse flow has Lipschitz seminorm
+at most $\e^{I(t)}$. Put $n=\lceil I(t)/\log2\rceil$. Thus
+\[
+ \Omega_j(\theta(t))\le
+ \begin{cases}
+  2\linf f & (j<n),\\
+  \Omega_{j-n}(f) & (j\ge n).
+ \end{cases}
+\]
+Since $L_{k+n}^p\le C L_k^p L_n^p$,
+\begin{equation}\label{eq:dini-flow}
+ I'(t)\le C\big(\norm f_1+\norm f_{\mathcal D_a}\big)
+       (1+I(t))\log^p(\e+I(t)).
+\end{equation}
+The reciprocal of the last factor including $1+I$ has divergent
+integral, so $I$ stays bounded on any fixed finite time interval
+uniformly for bounded initial norms. The same calculation for
+$a$ in the modulus sum bounds the evolved $\mathcal D_a$ norm.
+If the data converge in $\mathcal D_a$ and their $L^1$ norms are
+uniformly bounded, the initial modulus sums have uniformly small
+tails. The same holds after transport on each compact time interval
+because the shift $n$ is uniformly bounded there.
+
+\subsection{The second derivative estimate}
+There is a direct way to keep the multiplier in the Hessian of the
+velocity. Let $\rho$ be a nonnegative smooth mollifier supported on
+the unit disk, of mass one, and let
+$h_j=f-2^{2j}\rho(2^j\cdot)*f$.
+For a Schwartz scalar $f$,
+\[
+ \norm{\nabla h_j}_2^2=-\int h_j\Delta h_j
+    \le 2\Omega_j(f)\norm{\Delta f}_1 .
+\]
+Take $c$ sufficiently large so that $|\widehat\rho|\le1/2$
+outside the disk of radius $c$. Plancherel gives
+\begin{equation}\label{eq:tail-est}
+ \int_{|\xi|\ge c 2^j}|\xi|^2|\widehat f(\xi)|^2\dd\xi
+ \le C \Omega_j(f)\norm{\Delta f}_1.
+\end{equation}
+The increments $L_j^{2p}-L_{j-1}^{2p}$ are bounded and tend to zero.
+Summing by parts, using $m(c 2^{j+1})^2\le C L_j^{2p}$, gives
+\begin{equation}\label{eq:hessian}
+ \norm{\nabla f}_2^2+\norm{D^2 V f}_2^2
+ \le C \norm{\Delta f}_1\left(\linf f+\sum_{j\ge0}\Omega_j(f)\right).
+\end{equation}
+For the low frequencies use $\norm{\nabla f}_2^2\le\linf f\norm{\Delta f}_1$.
+The same summation starting at $J$ controls the high-frequency part
+by a constant times
+\[
+ \norm{\Delta f}_1\left(L_J^{2p}\Omega_J(f)
+                 +\sum_{j>J}(L_j^{2p}-L_{j-1}^{2p})\Omega_j(f)\right).
+\]
+This tends to zero uniformly on bounded subsets of $\mathcal X_a$
+because $\Omega_J(f)\le\norm f_{\mathcal D_a}/(J+1)$ and the
+second term inside the parentheses is bounded by
+\[
+ \sup_{j>J}(L_j^{2p}-L_{j-1}^{2p})\,\norm f_{\mathcal D_a}.
+\]
+
+Write $H=D^2\theta$. It satisfies
+\begin{equation}\label{eq:Heq}
+ (\partial_t+u\cdot\nabla)H=
+ -(Du)^\top H-H Du-\sum_{b=1}^2 (\partial_b\theta)D^2 u_b .
+\end{equation}
+On a finite interval $[0,S]$, the last forcing has $L^1$ norm
+bounded by $C_S\norm H_1$ by Cauchy--Schwarz and
+\eqref{eq:hessian}. Here $C_S$ uses only the initial norm and the
+interval, by \eqref{eq:dini-flow}. Transport and Gronwall give
+a common bound on the Hessian in $L^\infty_t L^1_x$.
+The first derivative in $L^1$ is controlled by its own transport
+equation with coefficient $\linf{Du}$. This gives all uniform
+$\mathcal X_a$ estimates for smooth approximations.
+
+\subsection{Strong convergence and dependence on the datum}
+
+Smooth compactly supported functions are dense in $\mathcal X_a$.
+A uniformly continuous integrable function vanishes at infinity.
+For cutoffs $\chi(x/R)$ equal to one on $|x|\le R$ and supported
+on $|x|\le2R$, the modulus of the discarded part is bounded by
+$\Omega_j(f)+C2^{-j}\linf f$ for $R\ge1$.
+Each fixed modulus tends to zero by uniform convergence of the
+cutoffs applied to $f$. Dominated summation, the ordinary Sobolev
+cutoff argument and then mollification give density. Mollification
+uses the bound $2\Omega_j(f)$ for the moduli of the difference.
+In particular \eqref{eq:hessian} passes to $\mathcal X_a$.
+
+Take smooth compact data converging in $\mathcal X_a$.
+Their global solutions exist by Theorem~\ref{thm:continuation}.
+On $[0,S]$ speed is uniformly bounded by \eqref{eq:soft} and the
+flow and inverse flow have a common Lipschitz bound by
+\eqref{eq:dini-flow}. This gives equicontinuity in space and time
+of the transported scalars. For time increments, transport a point
+between the two times, using the speed bound, then use the common
+spatial modulus. The $L^1$ and uniform tails at spatial infinity
+are small uniformly by area preservation and bounded displacement
+applied to the converging initial sequence. Arzel\`a--Ascoli gives a
+subsequence converging in $C([0,S],L^1\cap C_0)$, hence in
+$C([0,S],L^2)$. The uniform tails of the transported modulus sums
+upgrade this to convergence in $C([0,S],\mathcal D_a)$. By
+\eqref{eq:mod-band} and \eqref{eq:soft} velocities converge in
+$C([0,S],C_b^1)$. The equation passes to the limit in distributions.
+The forward and inverse flows converge with their first derivatives
+uniformly, by their variational equations. Here the limiting velocity
+gradient is uniformly continuous on the slab since it is a uniform
+limit of uniformly continuous functions. The limiting flow preserves
+area and gives the transport formula.
+
+It remains to verify strong convergence of the Hessians. By
+\eqref{eq:tail-est}, the subsequent uniform tail estimate, and
+strong $L^2$ convergence on the low frequencies, the scalar gradients
+and velocity Hessians are Cauchy in $C([0,S],L^2)$. Their limits
+are the respective distributional derivatives by testing against
+compactly supported smooth functions. Thus the last term
+of \eqref{eq:Heq} converges in $C([0,S],L^1)$.
+Pull back the equation by the respective flows. The coefficients
+converge uniformly and the forcing terms still converge in
+$C([0,S],L^1)$.
+Indeed composition with uniformly converging area-preserving maps
+of uniformly bounded displacement preserves such convergence.
+Approximate the limiting continuous $L^1$-valued curve uniformly
+by finite sums of continuous time functions times compact smooth
+spatial functions, then use the isometry on the error.
+Gronwall for the resulting matrix equations gives convergence of
+the pulled-back Hessians in $C([0,S],L^1)$. Compose back by the
+inverse flows and use the same argument for the first derivatives.
+The limits are the distributional derivatives of the limiting scalar.
+Thus convergence holds in $C([0,S],\mathcal X_a)$.
+
+The limit satisfies the reference hypotheses of
+Proposition~\ref{prop:weak} by \eqref{eq:hessian}. Uniqueness identifies
+all subsequential limits, and the solutions on different intervals
+agree. For continuous dependence, given a converging sequence of
+general initial data, approximate each datum by a smooth one so that
+the errors in both the initial norm and the already constructed
+solution norms on $[0,S]$ tend to zero. Apply the preceding convergence
+result to this smooth sequence. This proves the first part of
+Theorem~\ref{thm:dini}.
+

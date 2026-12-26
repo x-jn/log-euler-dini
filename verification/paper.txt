@@ -1,0 +1,5 @@
+three TeX passes succeeded Output written on log-euler-dini.pdf (25 pages, 457455 bytes).
+three TeX passes succeeded Output written on log-euler-dini.pdf (25 pages, 457455 bytes).
+isolated round trip produced identical PDFs
+output/pdf/log-euler-dini.pdf 1f3f941c5706b897451b40ce3d25b694288a573d1981765a3f17242123d73d86
+output/log-euler-dini-tex.zip 4b9872acf0ff6494c3aac494407899b699583dbe46980f63dac84a8a9732e55b

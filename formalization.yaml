@@ -1,0 +1,235 @@
+version: v0.4
+project:
+  name: A weighted Dini threshold for Lipschitz velocity in logarithmically enhanced planar Euler equations
+  description: >-
+    For planar inviscid transport with the Euler velocity law multiplied by
+    a logarithmic power, we study data in W²¹ with dyadic modulus summable
+    against logᵃ(e+j), 0 ≤ a ≤ 1. For a double logarithm of power 0 ≤ p ≤ a,
+    every such datum gives global persistence and continuous dependence.
+    For a double logarithm of power p > a or any positive power of the
+    single logarithm, one arbitrarily small compact datum for each T > 0
+    gives loss of Lipschitz velocity at T. The scalar stays in the same
+    space and has no positive Hölder exponent at zero. The central
+    derivative and the maximum Euclidean velocity gradient have sharp
+    rescaled limits. We also prove early velocity gradient inflation for
+    smooth data on a prescribed interval of existence.
+  authors: [Jianuo Xu]
+  responsible_maintainers: [Jianuo Xu]
+  license: CC-BY-4.0
+classification:
+  arxiv: [math.AP]
+  msc2020: [35Q35]
+sources:
+  - title: A weighted Dini threshold for Lipschitz velocity in logarithmically enhanced planar Euler equations
+    authors: [Jianuo Xu]
+    id: "https://hexagonmath.org/2612.08314v1"
+    type: paper
+    relationship: formalizes
+    location: "Sections 1–7"
+    note: Section 7 specifies the correspondence with all fifteen declarations.
+    license: CC-BY-4.0
+    author_endorsement: participated
+  - title: Inviscid models generalizing the two-dimensional Euler and the surface quasi-geostrophic equations
+    authors: [Dongho Chae, Peter Constantin, Jiahong Wu]
+    id: "https://doi.org/10.1007/s00205-011-0411-5"
+    type: paper
+    relationship: background
+    location: "Equation (1.9) and Theorem 1.3 of arXiv:1010.1506v1"
+    note: Prior global regularity for double logarithmic powers at most one. The Lean proof treats the smooth class directly.
+related_formalizations:
+  - id: "https://github.com/x-jn/log-euler-growth/tree/0547c580639c6a34e62bfc3538c216bff63da4e8"
+    relationship: independent
+    note: Companion work on scalar gradient growth. Both projects contain common proofs of smooth transport and kernel estimates. This repository builds independently.
+status:
+  scope: All fifteen comparison statements are proved. Counts below concern Solution and its dependencies. Only the isolated specification contains fifteen placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: LogEuler.Plane.Verified.local_theory
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.double_regular
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.persistence
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.weak_uniqueness
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.physical_uniqueness
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.logarithmic_loss
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.single_loss
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.double_logarithmic_loss
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.euler_limit
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.euler_inflation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.velocity_inflation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.early_inflation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.directional_strain
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.energy_convergence
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.inhomogeneous
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: Parallel mathematical and Lean work, local builds, source comparison, applications and axiom inspection.
+      prompting_notes: The author specified the PDE, data classes, regularity questions, comparison standards and priorities.
+  notes: OpenAI Codex and its subagents developed the proofs, surveyed prior work, wrote the manuscript and Lean source, and conducted the automated checks under Jianuo Xu's direction.
+review:
+  status: agent-reviewed
+  notes: Automated review checked the statements against the paper and ran the proof tools. No independent human check of the mathematics or Lean code is claimed.
+fidelity:
+  divergences: >-
+    See Section 7. The Sobolev norm uses completion and the modulus uses squares.
+    The construction in Lean inserts successive finite groups of annuli.
+    The Fourier competitor class and the physical reference problem are formalized.
+    Translation of arbitrary physical distributional competitors to this class,
+    equivalence of norms and the Parseval interpretation of full velocity energy
+    are justified in the paper. No smooth breakdown theorem is asserted.
+alignment:
+  namespace: LogEuler.Plane.Verified
+  statements:
+    - source: "Proposition 2.2, local_theory"
+      lean: LogEuler.Plane.Verified.local_theory
+      module: Solution
+      status: proved
+      note: "Smooth local existence, uniqueness on closed intervals and continuation under bounded scalar gradient for both families with positive exponent."
+    - source: "Theorem 2.3, double_regular"
+      lean: LogEuler.Plane.Verified.double_regular
+      module: Solution
+      status: proved
+      note: "Global smooth solutions and uniqueness for the double logarithm through p = 1, including Euler."
+    - source: "Theorem 1.1(i), Section 4, persistence"
+      lean: LogEuler.Plane.Verified.persistence
+      module: Solution
+      status: proved
+      note: "All real data in the weighted Dini and Sobolev intersection, 0 ≤ p ≤ a ≤ 1. A single global solution map continuous on each finite time interval."
+    - source: "Theorem 1.1, Sections 3 and 7.1, weak_uniqueness"
+      lean: LogEuler.Plane.Verified.weak_uniqueness
+      module: Solution
+      status: proved
+      note: "Fourier comparison in the L³ in time, L² in frequency class. Euler has an additional uniform Fourier bound. Time primitives include the closed endpoint."
+    - source: "Theorem 1.1, Section 7.1, physical_uniqueness"
+      lean: LogEuler.Plane.Verified.physical_uniqueness
+      module: Solution
+      status: proved
+      note: "Pointwise equality of scalar and velocity including the terminal time for a second physical solution, with first derivative bounds required only of the reference before the endpoint."
+    - source: "Theorem 1.1(ii), Corollary 5.2, logarithmic_loss"
+      lean: LogEuler.Plane.Verified.logarithmic_loss
+      module: Solution
+      status: proved
+      note: "Single logarithm of any positive power at each index 0 ≤ a ≤ 1. One datum per time and tolerance, with both rates, comparison and smooth approximation."
+    - source: "Theorem 1.1(ii), Corollary 5.2, single_loss"
+      lean: LogEuler.Plane.Verified.single_loss
+      module: Solution
+      status: proved
+      note: "The exact symbol log(1+r²), with the full loss conclusion and no positive Hölder exponent at the origin, even initially."
+    - source: "Theorem 1.1(ii), Corollary 5.2, double_logarithmic_loss"
+      lean: LogEuler.Plane.Verified.double_logarithmic_loss
+      module: Solution
+      status: proved
+      note: "Double logarithm with p > a. Both rates, comparison and smooth approximation for the same constructed solution."
+    - source: "Proposition 6.1, euler_limit"
+      lean: LogEuler.Plane.Verified.euler_limit
+      module: Solution
+      status: proved
+      note: "Uniform convergence on a fixed smooth compact Euler trajectory in normalized variables, with first derivatives."
+    - source: "Section 6, Euler construction, euler_inflation"
+      lean: LogEuler.Plane.Verified.euler_inflation
+      module: Solution
+      status: proved
+      note: "Euler velocity gradient inflation starting with small velocity gradient and small initial gradient energy of the scalar."
+    - source: "Theorem 1.2, short interval consequence, velocity_inflation"
+      lean: LogEuler.Plane.Verified.velocity_inflation
+      module: Solution
+      status: proved
+      note: "Small smooth initial data with a short time of large velocity gradient."
+    - source: "Theorem 1.2, Corollary 6.3, early_inflation"
+      lean: LogEuler.Plane.Verified.early_inflation
+      module: Solution
+      status: proved
+      note: "Prescribed lifespan, early inflation, small cumulative distortion, curl, homogeneous energy, and a small modulus sum weighted by multiplier increments."
+    - source: "Section 7.3, directional_strain"
+      lean: LogEuler.Plane.Verified.directional_strain
+      module: Solution
+      status: proved
+      note: "A separate smooth example with a large negative directional quadratic form and small accumulated deformation."
+    - source: "Section 6, frequency energy limit, energy_convergence"
+      lean: LogEuler.Plane.Verified.energy_convergence
+      module: Solution
+      status: proved
+      note: "Uniform convergence of the rescaled homogeneous energy for bounded support radius and Hessian."
+    - source: "Theorem 1.2, Section 7.3, inhomogeneous"
+      lean: LogEuler.Plane.Verified.inhomogeneous
+      module: Solution
+      status: proved
+      note: "Full inhomogeneous Fourier energy bounded by a constant times squared scalar mass norm plus four times homogeneous energy. Apply to the same prescribed-interval solution with smaller tolerance."

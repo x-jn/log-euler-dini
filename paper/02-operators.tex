@@ -1,0 +1,225 @@
+% Copyright 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\section{Velocity kernels and smooth transport}\label{sec:local}
+
+We first collect estimates for both families, including $p=0$.
+The mixed derivative near the origin controls the direction and
+rate of deformation of small layers. We identify its sign and
+logarithmic derivative by rescaling the kernel.
+
+\subsection{Frequency localization}
+
+Write $F(q)=m(\sqrt q)$ and $P(q)=F(q)/q$ for $q>0$.
+For $p>0$, $F(q)=q^p(1+O(q))$ at zero, with a smooth positive
+factor multiplying $q^p$. This follows by taking the Taylor
+expansion of $b(q)=\log(1+q)$ and of $b(b(q))$. Both functions
+are increasing and concave, so $m(\lambda r)\le\lambda^{2p}m(r)$
+for $\lambda\ge1$. Also
+\begin{equation}\label{eq:moderate}
+ m(\e^{s+v})\le C(1+v)^p m(\e^s)\qquad(s,v\ge0).
+\end{equation}
+Indeed both $b(\e^{2s})$ and $b(b(\e^{2s}))$ have derivative at
+most two and are bounded below by a positive constant for $s\ge0$.
+For any integer $a\ge1$ we have $|(r\partial_r)^a m(r)|\le C_a m(r)$.
+Near zero use the smooth factor above. For $s=\log r\ge1$ use
+$b(\e^{2s})=2s+\log(1+\e^{-2s})$ and the chain rule. These
+formulas also give $m(\lambda r)/m(\lambda)\to1$ as
+$\lambda\to\infty$ for each $r>0$.
+
+Let $K$ be the inverse Fourier transform of $\ii J\xi P(|\xi|^2)$.
+Choose a smooth radial partition of unity
+$\sum_{j\in\mathbb Z}\chi(2^{-j}\xi)=1$ for $\xi\ne0$, where
+$\chi$ is supported in $1/2\le|\xi|\le2$. Let $K_j$ be the kernel
+with the $j$th cutoff inserted. For integers $a,A\ge0$,
+\begin{equation}\label{eq:dyadic}
+ |D^a K_j(x)|\le C_{a,A}2^{(1+a)j}m(2^j)(1+2^j|x|)^{-A}.
+\end{equation}
+In fact after scaling $\xi=2^j\eta$ and removing the prefactor,
+the amplitudes on the fixed annulus have all derivatives uniformly
+bounded by the preceding estimates. Integration by parts gives
+\eqref{eq:dyadic}. The sum for $j<0$ converges uniformly and the
+one for $j\ge0$ converges in $L^1$ by \eqref{eq:moderate}. Testing
+in frequency identifies the sum on the whole plane, since the
+symbol is locally integrable at zero. The same argument after
+multiplication by $\widehat g$ gives $V_m g=K*g$ for
+$g\in L^1\cap L^\infty$ in distributions, with uniform convergence
+of the velocity series.
+
+Each $DK_j$ has integral zero. For bounded Lipschitz $g$ we obtain
+\begin{equation}\label{eq:banddu}
+ \linf{DK_j*g}\le C m(2^j)
+       \min\{\linf g,2^{-j}\linf{\nabla g}\}.
+\end{equation}
+For the second bound subtract $g(x)$ from $g(x-y)$ inside the
+convolution and integrate the first absolute moment. For $j<0$
+we can always use $C2^{2j}\norm g_1$ by \eqref{eq:dyadic}.
+
+\subsection{The mixed derivative}
+
+\begin{proposition}\label{prop:mixed}
+Off zero, $K(x)=-Jx\,k(|x|)$ with $k$ smooth and
+\begin{equation}\label{eq:globalK}
+              |D^aK(x)|\le C_a |x|^{-1-a}m(1/|x|),\qquad a\ge0 .
+\end{equation}
+Put
+\begin{equation}\label{eq:h}
+ h_*(r)=-k'(r)/r,\qquad
+ H(x)=x_1x_2h_*(|x|)=-\partial_1(K(x))_1\quad (x\ne0).
+\end{equation}
+Then
+\begin{equation}\label{eq:hr}
+ h_*(r)=\frac{m(1/r)}{\pi r^4}(1+o(1)),\qquad
+           \frac{rh_*'(r)}{h_*(r)}\longrightarrow-4
+                    \qquad(r\downarrow0).
+\end{equation}
+For $g\in\Sclass$ with $g(0)=0$,
+\begin{equation}\label{eq:mixed}
+             -\partial_1(V_m g)_1(0)=\int_{\R^2}H(x)g(x)\dd x .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $\lambda>0$ the kernel for $m(\lambda r)/m(\lambda)$ is
+\[
+            K^{[\lambda]}(x)=\frac{K(x/\lambda)}{\lambda m(\lambda)} .
+\]
+The proof of \eqref{eq:dyadic} applies uniformly to these symbols.
+On $1/2\le|x|\le2$ their differentiated kernels are thus sums of
+terms bounded by
+\[
+ C_{a,A}2^{(1+a)j}(1+2^j)^{-A}\max(1,2^{2pj}).
+\]
+This is summable for $A>1+a+2p$. It gives smoothness off zero
+and \eqref{eq:globalK} by taking $\lambda=1/|x|$ and evaluating
+the rescaled kernel at $x/|x|$. On each fixed frequency annulus
+dominated convergence gives the Euler limit for every derivative.
+The summable bound therefore gives convergence on the spatial
+annulus in every $C^a$ norm. The limiting kernel is
+\[
+ K_E(x)=\int_0^\infty J\nabla\left((4\pi t)^{-1}
+                        \e^{-|x|^2/(4t)}\right)\dd t
+              =-\frac{Jx}{2\pi|x|^2}.
+\]
+The heat integral agrees with the Euler symbol by Fourier
+transformation against Schwartz tests. The time integrals of
+the absolute values in the two variables are bounded by
+$C/|x|$ and $C/|\xi|$, respectively.
+
+Orthogonal covariance $K(Ox)=(\det O)O K(x)$ follows from the
+symbol, giving the asserted radial form by rotations and reflection.
+For $K^{[\lambda]}$ the radial factor is
+$k(r/\lambda)/(\lambda^2m(\lambda))$, converging in $C^2$ near
+one to $1/(2\pi r^2)$. Applying $-r^{-1}\partial_r$ gives
+\[
+        \frac{h_*(r/\lambda)}{\lambda^4m(\lambda)}
+                         \longrightarrow\frac1{\pi r^4}
+                  \quad\text{in }C^1\text{ near }1 .
+\]
+Evaluation at one proves both limits in \eqref{eq:hr}. Thus $k$
+is strictly decreasing and $h_*$ strictly positive at small radii.
+
+Finally differentiate the convolution on the scalar and integrate
+by parts outside the disk of radius $\delta$. Its boundary term
+is $O_g(\delta m(1/\delta))$ by $g(0)=0$. The same vanishing
+and \eqref{eq:globalK} give absolute convergence since
+$\int_0^1m(1/r)\dd r<\infty$. Evenness of $H$ under $x\mapsto-x$
+gives \eqref{eq:mixed}.
+\end{proof}
+
+\subsection{Smooth approximation and continuation}
+
+\begin{proposition}\label{prop:local}
+Real Schwartz data for \eqref{eq:model} have a unique maximal
+smooth solution. If the maximal time is finite the scalar gradient
+is unbounded in supremum norm before that time. The flow preserves
+area, transports the scalar and respects each coordinate reflection
+in which the datum is odd.
+\end{proposition}
+
+\begin{proof}
+Split $K$ smoothly at unit distance. The near kernel lies in $L^1$,
+and the far kernel has bounded derivatives of all orders, including
+order zero, by \eqref{eq:globalK}. Moving derivatives onto the
+input only in the near term gives, for $g\in L^1\cap C_b^k$,
+\begin{equation}\label{eq:soft}
+             \linf{D^k V_m g}\le C_k(\linf{D^k g}+\norm g_1),
+                    \qquad k\ge0 .
+\end{equation}
+The symbol gives $\operatorname{div}V_m g=0$. Thus for smooth
+inputs with bounded Schwartz seminorms the corresponding flows
+exist on the full time slab by bounded speed and bounded derivative,
+and the Jacobian equation gives determinant one.
+
+Set $\theta_0(t)=f$ and transport $f$ by $u_j=V_m\theta_j$ to
+obtain $\theta_{j+1}$. Every iterate preserves $\norm f_1$ and
+$\linf f$, so all speeds are uniformly bounded. Fix
+$B=2(1+\linf{\nabla f})$. If $\linf{\nabla\theta_j}\le B$, then
+\[
+ \norm{\nabla\theta_{j+1}(t)}_q
+    \le \norm{\nabla f}_q \exp\big(C(B+\norm f_1)t\big),
+                     \qquad q=1,\infty ,
+\]
+by the gradient equation along paths and \eqref{eq:soft}.
+On an interval where the exponential is at most two this gives
+both bounds uniformly in $j$. On the same interval the differences
+$e_j(t)=\norm{\theta_{j+1}(t)-\theta_j(t)}_{L^1\cap L^\infty}$
+obey $e_j(t)\le C_f\int_0^t e_{j-1}(s)\dd s$ for $j\ge1$. Indeed
+their source is $-(u_j-u_{j-1})\cdot\nabla\theta_j$. Thus the
+series of differences converges by the factorial bound.
+
+For each $k\ge2$ assume the lower derivatives are uniformly bounded.
+After $k$ differentiations only $Du_j$ times $D^k\theta_{j+1}$
+and $D^k u_j$ times $D\theta_{j+1}$ can contain a derivative of
+order $k$. By \eqref{eq:soft} the maximum $A(t)$ of the scalar
+derivative norms of order $k$ over any finite initial segment of
+iterates satisfies
+\[
+             A(t)\le\linf{D^k f}+C_{k,f}\int_0^t(1+A(s))\dd s .
+\]
+Gronwall proves the induction. All spatial weights on the scalar
+derivatives can now be included by commuting
+$(1+|x|^2)^{b/2}D^k$ through transport. The weight has bounded
+logarithmic derivative, and the remaining products place the weight
+on a scalar derivative of order at most $k$. The resulting finite
+system of bounds through order $k$ closes by Gronwall for each $b$.
+
+The equations bound the time derivatives of every spatial derivative.
+Compactness on bounded sets and the higher weights at infinity
+upgrade the uniform limit to convergence in all spatial Schwartz
+seminorms uniformly in time. By \eqref{eq:soft} we can pass to the
+transport equation and then differentiate it repeatedly in time.
+For two solutions the same difference inequality with their own
+difference under the integral gives uniqueness by Gronwall. The
+construction time depends only on $\norm f_1$ and the gradient bound,
+so restarting gives continuation. Finally, for a coordinate reflection
+$R$, $V_m(-g\circ R)=R(V_mg)\circ R$. Uniqueness propagates oddness,
+so the flow commutes with $R$. With both symmetries each quadrant
+is invariant and the velocity derivative at zero is diagonal with
+trace zero.
+\end{proof}
+
+\begin{theorem}\label{thm:continuation}
+For the double logarithm with $0\le p\le1$, including Euler, the
+smooth solutions of Proposition~\ref{prop:local} are global.
+\end{theorem}
+
+\begin{proof}
+Set $Y(t)=1+\log(1+\linf{\nabla\theta(t)})$. Compare gradients by
+transport between any two times in both directions, using Euclidean
+operator norms for $Du$. The change of $Y$ in absolute value is at
+most the integral of $\linf{Du}$ between those times. In particular
+$Y$ is locally absolutely continuous. Choose the least integer
+$n\ge0$ with $2^n\ge1+\linf{\nabla\theta(t)}$. Then
+$1+n\le C Y$ and $m(2^j)\le C\log^p(\e+j)$ for $j\ge0$.
+Summing \eqref{eq:banddu} gives
+\[
+ \linf{Du(t)}\le C\left(\norm f_1+
+ (1+n)\linf f\log^p(\e+n)
+ +\sum_{k\ge1}2^{-k}\log^p(\e+n+k)\right)
+ \le C_f Y\log^p(\e Y).
+\]
+Here negative frequencies use the mass bound and the last sum
+uses $\log(\e+n+k)\le\log(\e+n)+k$. Since
+$\int_1^\infty \dd y/(y\log^p(\e y))=\infty$, integration of
+the differential inequality excludes unbounded $Y$ at a finite
+time. Proposition~\ref{prop:local} concludes the proof.
+\end{proof}

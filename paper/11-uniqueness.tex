@@ -1,0 +1,158 @@
+\section{Uniqueness with a reference solution}\label{sec:weak}
+
+For the rest of the analysis we allow nonsmooth scalars. A
+distributional solution with initial value $f$ satisfies
+\[
+ \int_0^S\!\int_{\R^2}
+    \theta(\partial_t\varphi+V_m\theta\cdot\nabla\varphi)\dd x\dd t
+       +\int_{\R^2} f(x)\varphi(0,x)\dd x=0
+\]
+for all smooth tests compactly supported in $[0,S)\times\R^2$.
+The velocity is given by the symbol in \eqref{eq:fourier}, defined
+by low and high frequencies as follows. For $p>0$ the low velocity
+multiplier on $|\xi|\le1$ is in $L^2$, since
+$\int_0^1m(r)^2\dd r/r<\infty$. Thus its product with the Fourier
+transform of an $L^2$ scalar is integrable. For $p=0$ use
+$\linf{\widehat\theta}\le\norm\theta_1$ there. At high frequencies the
+operator maps $L^2$ to $H^{1/2}$, hence to $L^4$. Consequently the
+flux belongs to $L^{3/2}([0,S],L^2+L^{4/3})$ for the class of
+Theorem~\ref{thm:dini}. Each such solution has a continuous trace in
+distributions by the equation.
+
+\begin{proposition}\label{prop:weak}
+Let $\Theta$ be a distributional solution in the indicated class with
+$\Theta\in L^\infty([0,S],H^1)$ and
+$U=V_m\Theta\in L^1([0,S],W^{1,\infty})$.
+Every solution in the indicated class with the same initial trace
+equals $\Theta$.
+\end{proposition}
+
+\begin{proof}
+Let $g=\theta-\Theta$, $\mathcal F_0=\theta V_m\theta-\Theta U$
+and define, for $z>0$,
+\[
+ \zeta(z)=
+ \begin{cases}
+  0 & (0\le p\le1),\\
+  (1+z)^{-1}-(2+z)^{-1} & (p>1),
+ \end{cases}
+ \qquad Q(z)=P(z)+\zeta(z).
+\]
+In formulas for operators we write $Q$ for $Q(-\Delta)$ and use the
+same convention for $P,\zeta$. Only the comparison energy is modified.
+In particular $V_m g=J\nabla Qg-Z$ with $Z=J\nabla\zeta g$.
+
+\paragraph{The energy identity.}
+The energy $E=\frac12\norm{Q^{1/2}g}_2^2$ has an absolutely continuous
+representative with $E(0)=0$ and
+\begin{equation}\label{eq:energy}
+ E'=\int \mathcal F_0\cdot\nabla Qg
+   =\int g(U-Z)\cdot\nabla Qg-\int\Theta Z\cdot\nabla Qg .
+\end{equation}
+We give the justification because for small exponents the homogeneous
+low-frequency part needs care. The distributional identity
+\[
+ \widehat g(t,\xi)=-\ii\xi\cdot\int_0^t
+                       \widehat{\mathcal F_0}(s,\xi)\dd s
+\]
+holds locally in frequency. The integrated flux on the right is
+continuous in $L^2$ on bounded frequency sets by Plancherel and
+Hausdorff--Young. The bounds on $zQ(z)$ and $\sqrt{zQ(z)}$ near zero
+therefore control the low-frequency parts of $\nabla Qg$ and
+$Q^{1/2}g$ continuously in $L^2$, with zero initial value.
+At high frequency $\nabla Qg\in L^3_t H^{1/2}_x$.
+First differentiate the quadratic energy restricted to
+$1/j<|\xi|<j$. Its derivative pairs $\mathcal F_0$ with the
+corresponding projection of $\nabla Qg$. The low-frequency projections
+converge in $L^3_t(L^2\cap L^4)$ by the $L^2$ bound and bounded Fourier
+support. The high-frequency projections converge in the same space
+by the $H^{1/2}$ bound. Thus the integrated identity passes to the
+limit. The second equality in \eqref{eq:energy} is the pointwise
+orthogonality $J\nabla Qg\cdot\nabla Qg=0$.
+
+\paragraph{A signed superposition of resolvents.}
+There exists a signed measure $\nu$ on $[0,\infty)$ such that
+\begin{equation}\label{eq:res}
+ Q(z)=\int\frac{\dd\nu(b)}{z+b},\qquad
+ \int\frac{\dd|\nu|(b)}{z+b}\le C_m Q(z).
+\end{equation}
+At $p=0$ take the unit mass at zero. For $p>0$ extend $F$ using the
+principal logarithms and power to $\mathbb C\setminus(-\infty,0]$.
+Each logarithm of one plus the previous argument maps the upper
+half-plane into itself. In particular the powers are well defined
+there and respect conjugation in the lower half-plane. Take
+\[
+ \dd\nu(b)=\frac{\operatorname{Im}F(-b+\ii0)}{\pi b}\dd b
+                +\one_{\{p>1\}}(\delta_1-\delta_2).
+\]
+Apply Cauchy's formula to $F(w)/w$ on a slit annulus, indenting the
+cut at $-1$ and also at $\e^{-1}-1$ for the double logarithm.
+The integral on the small circle vanishes at rate $O(r^p)$.
+At the finite branch points at most powers of the logarithm of the
+distance occur. The integral at infinity tends to zero because
+$F(w)/w$ decays there uniformly. The two boundary values across the
+cut give the displayed density for $P$, and the atoms give $\zeta$.
+The density is $O(b^{p-1})$ at zero and
+$O(b^{-1}(1+\log b)^C)$ at infinity. For $p\le1$ it is nonnegative.
+For $p>1$ its negative part has bounded support, since the argument
+of the inner quantity raised to the power $p$ tends to zero for
+large $b$. The absolute resolvent integral is then bounded near
+$z=0$, where $Q(z)$ has a positive lower bound. At infinity the
+negative part contributes $O(1/z)$ and $Q(z)\ge c/z$. Continuity and
+strict positivity on compact positive intervals give
+\eqref{eq:res}.
+
+\paragraph{Strain in the relative energy.}
+At almost every time let $h_b=(b-\Delta)^{-1}g$. When $b=0$ only
+the gradient is needed. Equation \eqref{eq:res} and Plancherel give
+\[
+ \int \norm{\nabla h_b}_2^2\dd|\nu|(b)\le C_m E .
+\]
+Moreover $\int\norm{\nabla h_b}_2\dd|\nu|(b)<\infty$ by
+Cauchy--Schwarz on $[0,1]$ and the bound $C b^{-1/2}\norm g_2$
+above one. This justifies representing $\nabla Qg$ as the integral
+of $\nabla h_b$ in $L^2$. For a bounded Lipschitz divergence-free
+vector field $A$, insert $g=(b-\Delta)h_b$ and integrate by parts.
+The terms with $A\cdot\nabla(h_b^2)$ and
+$A\cdot\nabla|\nabla h_b|^2$ integrate to zero. The result is
+\[
+ \int g A\cdot\nabla h_b
+    =\int (\nabla h_b)^\top(\mathrm{Sym}\,DA)\nabla h_b .
+\]
+For $b=0$ use the same identity on frequency annuli and pass in
+$L^2$ for $g$ and in $H^1$ for $\nabla h_0$. At $b>0$ ordinary
+$H^2$ approximation suffices. It follows that
+\begin{equation}\label{eq:relative}
+ \left|\int g A\cdot\nabla Qg\right|
+ \le C_m\linf{\mathrm{Sym}\,DA} E .
+\end{equation}
+
+If $p>1$ then $Q$ is bounded and
+\[
+ \int_{\R^2}\frac{|\xi|^2\zeta(|\xi|^2)^2}{Q(|\xi|^2)}\dd\xi<\infty,
+ \qquad |\xi|^2\zeta(|\xi|^2)\in L^2_\xi .
+\]
+Indeed $\zeta(z)=O(z^{-2})$ as $z\to\infty$ and $Q(z)\ge c/(1+z)$.
+Thus $\norm{Qg}_2+\linf Z\le C_m\sqrt E$ and
+$\linf{DZ}\le C_m\norm g_2$. Using $\operatorname{div}Z=0$ gives
+\[
+ \left|\int\Theta Z\cdot\nabla Qg\right|
+ =\left|\int Qg Z\cdot\nabla\Theta\right|
+ \le C_m\norm{\nabla\Theta}_2 E .
+\]
+This also holds trivially when $\zeta=0$. The integration by parts
+for the nonzero correction uses $Qg,\Theta\in H^1$ at almost every
+time. Apply \eqref{eq:relative} to $A=U-Z$ in \eqref{eq:energy} to
+obtain
+\[
+ |E'|\le C_m(\linf{\mathrm{Sym}\,DU}+\norm g_2+\norm{\nabla\Theta}_2) E .
+\]
+The coefficient is integrable and $E(0)=0$. Hence $E=0$, which
+implies $g=0$ by strict positivity at nonzero frequencies.
+\end{proof}
+
+This comparison applies on every compact interval preceding a first
+singular time. If the solution is continuous there up to that time
+in distributions, all competitors defined through it have the same
+terminal trace. No integrability of the reference Lipschitz seminorm
+through the endpoint is required for this use.
